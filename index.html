@@ -30,12 +30,10 @@
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior: smooth; }
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--black);
-  overflow-x: hidden;
-}
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--black); overflow-x: hidden; }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--neon); }
 
 /* ═══ PROMO BANNER ═══ */
 .promo-banner {
@@ -44,559 +42,197 @@ body {
   background-size: 200% 100%;
   animation: bannerShimmer 4s linear infinite;
   padding: 10px 48px;
-  display: flex; align-items: center; justify-content: center; gap: 16px;
-  text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center;
 }
-.promo-banner span {
-  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: white; font-weight: 600;
-}
-.promo-banner .promo-tag {
-  background: white; color: var(--neon);
-  padding: 3px 12px; border-radius: 20px;
-  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em;
-  white-space: nowrap;
-}
-.promo-banner .promo-close {
-  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
-  background: none; border: none; color: rgba(255,255,255,0.7);
-  font-size: 1rem; cursor: pointer; line-height: 1; transition: color 0.2s;
-}
+.promo-banner span { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: white; font-weight: 600; }
+.promo-banner .promo-tag { background: white; color: var(--neon); padding: 3px 12px; border-radius: 20px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; white-space: nowrap; }
+.promo-banner .promo-close { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.7); font-size: 1rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
 .promo-banner .promo-close:hover { color: white; }
-@keyframes bannerShimmer {
-  0% { background-position: 0% 0; }
-  100% { background-position: 200% 0; }
-}
+@keyframes bannerShimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
 
-/* ═══ STRIPE DEPOSIT SECTION ═══ */
-.deposit-box {
-  background: linear-gradient(145deg, rgba(255,26,140,0.04), rgba(201,168,76,0.04));
-  border: 1.5px solid rgba(255,26,140,0.15);
-  border-radius: 18px; padding: 28px 28px 24px;
-  margin-top: 4px;
-}
-.deposit-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.05rem; font-weight: 700; color: var(--black); margin-bottom: 6px;
-  display: flex; align-items: center; gap: 10px;
-}
-.deposit-title .lock-icon {
-  width: 28px; height: 28px; border-radius: 7px;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.75rem; flex-shrink: 0;
-}
+/* ═══ STRIPE ═══ */
+.deposit-box { background: linear-gradient(145deg, rgba(255,26,140,0.04), rgba(201,168,76,0.04)); border: 1.5px solid rgba(255,26,140,0.15); border-radius: 18px; padding: 28px 28px 24px; margin-top: 4px; }
+.deposit-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--black); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.deposit-title .lock-icon { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; }
 .deposit-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 20px; }
-.policy-box {
-  background: rgba(255,26,140,0.04); border: 1px solid rgba(255,26,140,0.12);
-  border-radius: 10px; padding: 14px 16px; margin-bottom: 20px;
-}
+.policy-box { background: rgba(255,26,140,0.04); border: 1px solid rgba(255,26,140,0.12); border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
 .policy-box p { font-size: 0.74rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
 .policy-box p strong { color: var(--neon); font-weight: 600; }
-#card-element {
-  padding: 14px 16px;
-  background: rgba(255,255,255,0.9);
-  border: 1.5px solid rgba(0,0,0,0.1);
-  border-radius: 11px; transition: border-color 0.3s;
-}
+#card-element { padding: 14px 16px; background: rgba(255,255,255,0.9); border: 1.5px solid rgba(0,0,0,0.1); border-radius: 11px; transition: border-color 0.3s; }
 #card-element.StripeElement--focus { border-color: var(--neon); box-shadow: 0 0 0 4px rgba(255,26,140,0.07); }
-#card-errors {
-  color: #c0392b; font-size: 0.74rem; margin-top: 8px; min-height: 18px;
-  display: flex; align-items: center; gap: 6px;
-}
-.stripe-badges {
-  display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap;
-}
-.stripe-badge {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 0.62rem; color: var(--muted); font-weight: 400;
-}
+#card-errors { color: #c0392b; font-size: 0.74rem; margin-top: 8px; min-height: 18px; display: flex; align-items: center; gap: 6px; }
+.stripe-badges { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.stripe-badge { display: flex; align-items: center; gap: 6px; font-size: 0.62rem; color: var(--muted); font-weight: 400; }
 .stripe-badge::before { content: '🔒'; font-size: 0.7rem; }
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: var(--bg2); }
-::-webkit-scrollbar-thumb { background: var(--neon); }
 
-/* ═══════════════════════
-   NAV — centered logo
-═══════════════════════ */
-nav {
-  position: fixed; top: 40px; left: 0; right: 0; z-index: 999;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: 26px 56px;
-  transition: all 0.4s ease;
-}
-nav.scrolled {
-  top: 0;
-  padding: 16px 56px;
-  background: rgba(252,232,240,0.94);
-  backdrop-filter: blur(22px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 4px 28px rgba(255,26,140,0.07);
-}
-.nav-left  { display: flex; gap: 32px; align-items: center; }
+/* ═══ NAV ═══ */
+nav { position: fixed; top: 40px; left: 0; right: 0; z-index: 999; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 26px 56px; transition: all 0.4s ease; }
+nav.scrolled { top: 0; padding: 16px 56px; background: rgba(252,232,240,0.94); backdrop-filter: blur(22px); border-bottom: 1px solid var(--border); box-shadow: 0 4px 28px rgba(255,26,140,0.07); }
+.nav-left { display: flex; gap: 32px; align-items: center; }
 .nav-right { display: flex; gap: 32px; align-items: center; justify-content: flex-end; }
-.nav-left a, .nav-right a {
-  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--muted); text-decoration: none; font-weight: 500;
-  transition: color 0.25s; white-space: nowrap;
-}
+.nav-left a, .nav-right a { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.25s; white-space: nowrap; }
 .nav-left a:hover, .nav-right a:hover { color: var(--neon); }
-.nav-logo-center {
-  text-align: center; text-decoration: none;
-}
-.logo-main {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.7rem; font-weight: 900;
-  letter-spacing: 0.07em;
-  color: #ff1a8c;
-  text-shadow:
-    0 0 4px #fff,
-    0 0 10px #ff1a8c,
-    0 0 22px #ff1a8c,
-    0 0 46px #ff1a8c,
-    0 0 80px rgba(255,26,140,0.5),
-    0 0 120px rgba(255,26,140,0.25);
-  animation: neonFlicker 4s ease-in-out infinite;
-  display: block; line-height: 1;
-}
-.logo-tag {
-  font-size: 0.52rem; letter-spacing: 0.38em; text-transform: uppercase;
-  color: var(--gold); font-weight: 600; display: block; margin-top: 4px;
-}
-.nav-book-btn {
-  padding: 10px 24px;
-  background: var(--neon); color: white; border: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
-  font-weight: 600; text-decoration: none; cursor: pointer;
-  border-radius: 2px;
-  box-shadow: 0 4px 18px var(--neon-g);
-  transition: all 0.3s;
-}
+.nav-logo-center { text-align: center; text-decoration: none; }
+.logo-main { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; letter-spacing: 0.07em; color: #ff1a8c; text-shadow: 0 0 4px #fff, 0 0 10px #ff1a8c, 0 0 22px #ff1a8c, 0 0 46px #ff1a8c, 0 0 80px rgba(255,26,140,0.5), 0 0 120px rgba(255,26,140,0.25); animation: neonFlicker 4s ease-in-out infinite; display: block; line-height: 1; }
+.logo-tag { font-size: 0.52rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-top: 4px; }
+.nav-book-btn { padding: 10px 24px; background: var(--neon); color: white; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; text-decoration: none; cursor: pointer; border-radius: 2px; box-shadow: 0 4px 18px var(--neon-g); transition: all 0.3s; }
 .nav-book-btn:hover { background: var(--neon2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,26,140,0.4); }
 
-/* ═══════════════════════
-   HERO
-═══════════════════════ */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column; justify-content: center;
-  align-items: center; text-align: center;
-  padding: 170px 64px 80px;
-  position: relative; overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255,26,140,0.07) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 40% at 80% 70%, rgba(201,168,76,0.06) 0%, transparent 55%);
-  pointer-events: none;
-}
-.hero-kicker {
-  font-size: 0.62rem; letter-spacing: 0.42em; text-transform: uppercase;
-  color: var(--gold); font-weight: 600; margin-bottom: 26px;
-  display: flex; align-items: center; gap: 16px;
-}
+/* ═══ HERO ═══ */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 170px 64px 80px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255,26,140,0.07) 0%, transparent 65%), radial-gradient(ellipse 40% 40% at 80% 70%, rgba(201,168,76,0.06) 0%, transparent 55%); pointer-events: none; }
+.hero-kicker { font-size: 0.62rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 26px; display: flex; align-items: center; gap: 16px; }
 .hero-kicker::before, .hero-kicker::after { content: ''; display: block; width: 36px; height: 1.5px; background: var(--gold); }
-.hero-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(3.8rem, 10vw, 9.5rem);
-  font-weight: 900; line-height: 0.9;
-  color: var(--black); margin-bottom: 28px;
-  position: relative; z-index: 2;
-}
+.hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.8rem, 10vw, 9.5rem); font-weight: 900; line-height: 0.9; color: var(--black); margin-bottom: 28px; position: relative; z-index: 2; }
 .hero-h1 .stroke { -webkit-text-stroke: 2.5px var(--black); color: transparent; }
-.hero-h1 .pink  { color: var(--neon); text-shadow: 0 0 28px var(--neon-g); font-style: italic; }
-.hero-sub {
-  font-size: 1rem; color: var(--muted); line-height: 1.85;
-  max-width: 480px; font-weight: 300; margin-bottom: 48px;
-}
+.hero-h1 .pink { color: var(--neon); text-shadow: 0 0 28px var(--neon-g); font-style: italic; }
+.hero-sub { font-size: 1rem; color: var(--muted); line-height: 1.85; max-width: 480px; font-weight: 300; margin-bottom: 48px; }
 .hero-btns { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
-.btn-fill {
-  padding: 16px 42px;
-  background: var(--neon); color: white; border: none;
-  border-radius: 2px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
-  text-decoration: none; cursor: pointer;
-  box-shadow: 0 8px 28px var(--neon-g);
-  transition: all 0.3s; display: inline-block;
-}
+.btn-fill { padding: 16px 42px; background: var(--neon); color: white; border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 8px 28px var(--neon-g); transition: all 0.3s; display: inline-block; }
 .btn-fill:hover { transform: translateY(-3px); box-shadow: 0 14px 42px rgba(255,26,140,0.46); }
-.btn-ghost {
-  padding: 15px 38px;
-  background: transparent;
-  border: 2px solid var(--black); border-radius: 2px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
-  color: var(--black); text-decoration: none; cursor: pointer;
-  transition: all 0.3s; display: inline-block;
-}
+.btn-ghost { padding: 15px 38px; background: transparent; border: 2px solid var(--black); border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; color: var(--black); text-decoration: none; cursor: pointer; transition: all 0.3s; display: inline-block; }
 .btn-ghost:hover { background: var(--black); color: var(--bg); }
-.hero-stats {
-  display: flex; gap: 0; margin-top: 64px;
-  border: 1px solid var(--border); border-radius: 14px;
-  overflow: hidden; background: var(--card);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.07);
-}
-.hstat {
-  padding: 22px 40px; text-align: center;
-  border-right: 1px solid var(--border);
-}
+.hero-stats { display: flex; gap: 0; margin-top: 64px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card); backdrop-filter: blur(10px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
+.hstat { padding: 22px 40px; text-align: center; border-right: 1px solid var(--border); }
 .hstat:last-child { border-right: none; }
-.hstat-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 2rem; font-weight: 700; color: var(--black);
-  display: block; line-height: 1;
-}
+.hstat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--black); display: block; line-height: 1; }
 .hstat-num em { color: var(--neon); font-style: normal; }
 .hstat-lbl { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-top: 5px; }
 
-/* ═══════════════════════
-   TICKER
-═══════════════════════ */
+/* ═══ TICKER ═══ */
 .ticker { background: var(--black); padding: 13px 0; overflow: hidden; position: relative; z-index: 3; }
 .ticker-t { display: flex; white-space: nowrap; animation: tickerAnim 24s linear infinite; }
-.tick-i {
-  font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase;
-  color: rgba(255,250,252,0.8); font-weight: 400; padding: 0 26px;
-  display: inline-flex; align-items: center; gap: 18px;
-}
+.tick-i { font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,250,252,0.8); font-weight: 400; padding: 0 26px; display: inline-flex; align-items: center; gap: 18px; }
 .tick-i .gold-dot { color: var(--gold); font-size: 0.38rem; }
 
-/* ═══════════════════════
-   SECTIONS SHARED
-═══════════════════════ */
+/* ═══ SHARED SECTIONS ═══ */
 .section { padding: 110px 64px; }
 .section-alt { background: var(--bg2); }
-.eyebrow {
-  font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
-  color: var(--gold); font-weight: 600; margin-bottom: 14px;
-  display: flex; align-items: center; gap: 14px;
-}
+.eyebrow { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; }
 .eyebrow::before { content: ''; display: block; width: 28px; height: 1.5px; background: var(--gold); }
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.4rem, 4.5vw, 4rem);
-  font-weight: 700; line-height: 1.1; color: var(--black);
-}
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 700; line-height: 1.1; color: var(--black); }
 .section-title em { color: var(--neon); font-style: italic; text-shadow: 0 0 18px var(--neon-g); }
 
-/* ═══════════════════════
-   1. BOOKING FORM
-═══════════════════════ */
+/* ═══ BOOKING ═══ */
 .booking-section { background: var(--bg); }
-.book-layout {
-  display: grid; grid-template-columns: 1fr 1.15fr;
-  gap: 80px; margin-top: 56px; align-items: start;
-}
-/* left info */
+.book-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; margin-top: 56px; align-items: start; }
 .book-left { position: sticky; top: 110px; }
 .book-left .section-title { margin-bottom: 20px; }
 .book-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 36px; }
 .info-list { display: flex; flex-direction: column; gap: 14px; }
-.info-row {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; padding: 16px 20px;
-  backdrop-filter: blur(8px);
-}
-.ir-icon {
-  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.95rem;
-  box-shadow: 0 4px 14px var(--gold-g);
-}
+.info-row { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; backdrop-filter: blur(8px); }
+.ir-icon { width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; box-shadow: 0 4px 14px var(--gold-g); }
 .ir-text strong { display: block; font-size: 0.83rem; font-weight: 600; color: var(--black); margin-bottom: 3px; }
-.ir-text span   { font-size: 0.76rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
-.cal-picked {
-  margin-top: 20px;
-  background: rgba(255,26,140,0.05); border: 1.5px solid rgba(255,26,140,0.18);
-  border-radius: 14px; padding: 20px 22px;
-  display: none;
-}
+.ir-text span { font-size: 0.76rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+.cal-picked { margin-top: 20px; background: rgba(255,26,140,0.05); border: 1.5px solid rgba(255,26,140,0.18); border-radius: 14px; padding: 20px 22px; display: none; }
 .cp-label { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
-.cp-date  { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--black); }
-.cp-time  { font-size: 0.84rem; color: var(--neon); font-weight: 600; margin-top: 4px; }
-
-/* form card */
-.form-card {
-  background: var(--card); border: 1px solid rgba(255,255,255,0.95);
-  border-radius: 26px; padding: 48px 40px;
-  box-shadow: 0 12px 50px rgba(0,0,0,0.08);
-  backdrop-filter: blur(14px);
-}
+.cp-date { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--black); }
+.cp-time { font-size: 0.84rem; color: var(--neon); font-weight: 600; margin-top: 4px; }
+.form-card { background: var(--card); border: 1px solid rgba(255,255,255,0.95); border-radius: 26px; padding: 48px 40px; box-shadow: 0 12px 50px rgba(0,0,0,0.08); backdrop-filter: blur(14px); }
 .form-stack { display: flex; flex-direction: column; gap: 22px; }
 .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .fg { display: flex; flex-direction: column; gap: 9px; }
 .fg label { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
-.fg input, .fg select, .fg textarea {
-  padding: 13px 17px;
-  background: rgba(255,255,255,0.75);
-  border: 1.5px solid rgba(0,0,0,0.09);
-  border-radius: 11px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.88rem; color: var(--black); font-weight: 400;
-  outline: none; transition: all 0.3s; width: 100%; appearance: none;
-}
+.fg input, .fg select, .fg textarea { padding: 13px 17px; background: rgba(255,255,255,0.75); border: 1.5px solid rgba(0,0,0,0.09); border-radius: 11px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--black); font-weight: 400; outline: none; transition: all 0.3s; width: 100%; appearance: none; }
 .fg input::placeholder, .fg textarea::placeholder { color: rgba(0,0,0,0.28); }
-.fg input:focus, .fg select:focus, .fg textarea:focus {
-  border-color: var(--neon); background: white;
-  box-shadow: 0 0 0 4px rgba(255,26,140,0.07);
-}
-.fg select {
-  cursor: pointer; padding-right: 42px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 15px center;
-  background-color: rgba(255,255,255,0.75);
-}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--neon); background: white; box-shadow: 0 0 0 4px rgba(255,26,140,0.07); }
+.fg select { cursor: pointer; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; background-color: rgba(255,255,255,0.75); }
 .fg select option { background: white; color: var(--black); }
 .fg textarea { resize: vertical; min-height: 85px; }
 .chip-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 2px; }
-.chip {
-  padding: 10px 8px; border-radius: 9px; text-align: center;
-  font-size: 0.72rem; font-weight: 500; cursor: pointer;
-  border: 1.5px solid rgba(0,0,0,0.1);
-  background: rgba(255,255,255,0.65); color: var(--muted);
-  transition: all 0.22s; user-select: none;
-}
+.chip { padding: 10px 8px; border-radius: 9px; text-align: center; font-size: 0.72rem; font-weight: 500; cursor: pointer; border: 1.5px solid rgba(0,0,0,0.1); background: rgba(255,255,255,0.65); color: var(--muted); transition: all 0.22s; user-select: none; }
 .chip:hover { border-color: var(--gold); color: var(--black); }
 .chip.on { border-color: var(--neon); background: rgba(255,26,140,0.07); color: var(--neon); font-weight: 600; }
-.divider-line {
-  display: flex; align-items: center; gap: 14px; color: rgba(0,0,0,0.25);
-  font-size: 0.56rem; letter-spacing: 0.25em; text-transform: uppercase;
-}
+.divider-line { display: flex; align-items: center; gap: 14px; color: rgba(0,0,0,0.25); font-size: 0.56rem; letter-spacing: 0.25em; text-transform: uppercase; }
 .divider-line::before, .divider-line::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.08); }
-.sms-note {
-  background: rgba(255,26,140,0.04); border: 1px solid rgba(255,26,140,0.13);
-  border-radius: 12px; padding: 16px 20px;
-  font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-weight: 300;
-}
+.sms-note { background: rgba(255,26,140,0.04); border: 1px solid rgba(255,26,140,0.13); border-radius: 12px; padding: 16px 20px; font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
 .sms-note strong { color: var(--black); font-weight: 600; }
-.btn-submit {
-  width: 100%; padding: 17px;
-  background: var(--neon); color: white; border: none; border-radius: 12px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
-  cursor: pointer; box-shadow: 0 8px 26px var(--neon-g);
-  transition: all 0.3s;
-}
+.btn-submit { width: 100%; padding: 17px; background: var(--neon); color: white; border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; cursor: pointer; box-shadow: 0 8px 26px var(--neon-g); transition: all 0.3s; }
 .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,26,140,0.44); }
 
-/* ═══════════════════════
-   2. AVAILABILITY CALENDAR
-═══════════════════════ */
+/* ═══ CALENDAR ═══ */
 .cal-section { background: var(--bg2); }
-.cal-layout {
-  display: grid; grid-template-columns: 380px 1fr;
-  gap: 48px; margin-top: 56px; align-items: start;
-}
-.cal-card {
-  background: var(--card); border: 1px solid rgba(255,255,255,0.92);
-  border-radius: 22px; padding: 32px;
-  box-shadow: 0 8px 36px rgba(0,0,0,0.07);
-  backdrop-filter: blur(12px);
-  position: sticky; top: 110px;
-}
-.cal-nav-row {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 26px;
-}
-.cal-month-lbl {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.15rem; font-weight: 700; color: var(--black);
-}
+.cal-layout { display: grid; grid-template-columns: 380px 1fr; gap: 48px; margin-top: 56px; align-items: start; }
+.cal-card { background: var(--card); border: 1px solid rgba(255,255,255,0.92); border-radius: 22px; padding: 32px; box-shadow: 0 8px 36px rgba(0,0,0,0.07); backdrop-filter: blur(12px); position: sticky; top: 110px; }
+.cal-nav-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+.cal-month-lbl { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--black); }
 .cal-nav-btns { display: flex; gap: 8px; }
-.cal-nav-btns button {
-  width: 32px; height: 32px; border-radius: 50%;
-  border: 1.5px solid var(--border); background: transparent;
-  cursor: pointer; font-size: 0.85rem; color: var(--black);
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.2s;
-}
+.cal-nav-btns button { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; cursor: pointer; font-size: 0.85rem; color: var(--black); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
 .cal-nav-btns button:hover { background: var(--neon); color: white; border-color: var(--neon); }
 .dow-row { display: grid; grid-template-columns: repeat(7,1fr); margin-bottom: 6px; }
 .dow { text-align: center; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; padding: 6px 0; }
 .cal-cells { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; }
-.cc {
-  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-  border-radius: 8px; font-size: 0.8rem; font-weight: 400;
-  cursor: pointer; transition: all 0.18s; user-select: none; color: var(--black);
-}
-.cc.empty   { cursor: default; }
-.cc.past    { color: rgba(0,0,0,0.2); cursor: not-allowed; }
-.cc.closed  { color: rgba(0,0,0,0.22); cursor: not-allowed; background: rgba(0,0,0,0.05); font-style: italic; }
-.cc.open    { background: var(--open-bg); color: var(--open-fg); font-weight: 600; }
+.cc { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.8rem; font-weight: 400; cursor: pointer; transition: all 0.18s; user-select: none; color: var(--black); }
+.cc.empty { cursor: default; }
+.cc.past { color: rgba(0,0,0,0.2); cursor: not-allowed; }
+.cc.closed { color: rgba(0,0,0,0.22); cursor: not-allowed; background: rgba(0,0,0,0.05); font-style: italic; }
+.cc.open { background: var(--open-bg); color: var(--open-fg); font-weight: 600; }
 .cc.open:hover { background: #b8f0d0; transform: scale(1.08); }
-.cc.busy    { background: var(--busy-bg); color: var(--busy-fg); font-weight: 500; }
+.cc.busy { background: var(--busy-bg); color: var(--busy-fg); font-weight: 500; }
 .cc.busy:hover { background: #ffc0d4; }
-.cc.today   { outline: 2px solid var(--gold); outline-offset: 1px; }
-.cc.sel     { background: var(--neon) !important; color: white !important; box-shadow: 0 3px 14px var(--neon-g); transform: scale(1.1); font-weight: 700; }
+.cc.today { outline: 2px solid var(--gold); outline-offset: 1px; }
+.cc.sel { background: var(--neon) !important; color: white !important; box-shadow: 0 3px 14px var(--neon-g); transform: scale(1.1); font-weight: 700; }
 .cal-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.06); }
 .leg { display: flex; align-items: center; gap: 7px; font-size: 0.67rem; color: var(--muted); }
 .leg-sq { width: 10px; height: 10px; border-radius: 3px; }
-
-/* hours */
-.hours-card {
-  background: var(--card); border: 1px solid rgba(255,255,255,0.92);
-  border-radius: 22px; padding: 28px 30px;
-  box-shadow: 0 8px 36px rgba(0,0,0,0.07);
-  backdrop-filter: blur(12px);
-  margin-top: 20px;
-}
+.hours-card { background: var(--card); border: 1px solid rgba(255,255,255,0.92); border-radius: 22px; padding: 28px 30px; box-shadow: 0 8px 36px rgba(0,0,0,0.07); backdrop-filter: blur(12px); margin-top: 20px; }
 .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-.hour-row {
-  display: flex; justify-content: space-between; align-items: center;
-  background: rgba(255,255,255,0.7); padding: 10px 14px; border-radius: 9px;
-}
+.hour-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.7); padding: 10px 14px; border-radius: 9px; }
 .hd { font-size: 0.74rem; font-weight: 600; color: var(--black); }
 .ht { font-size: 0.7rem; color: var(--muted); font-weight: 300; }
 .hclosed { font-size: 0.7rem; color: #c0392b; font-weight: 600; }
-
-/* slots panel */
-.slots-panel {
-  background: var(--card); border: 1px solid rgba(255,255,255,0.92);
-  border-radius: 22px; padding: 36px;
-  box-shadow: 0 8px 36px rgba(0,0,0,0.07);
-  backdrop-filter: blur(12px);
-  min-height: 340px;
-}
-.no-sel {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  height: 100%; min-height: 300px; text-align: center; gap: 12px;
-}
+.slots-panel { background: var(--card); border: 1px solid rgba(255,255,255,0.92); border-radius: 22px; padding: 36px; box-shadow: 0 8px 36px rgba(0,0,0,0.07); backdrop-filter: blur(12px); min-height: 340px; }
+.no-sel { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 300px; text-align: center; gap: 12px; }
 .no-sel-icon { font-size: 2.8rem; }
 .no-sel-txt { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
 .slot-header { margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid rgba(0,0,0,0.07); }
 .slot-date-lbl { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--black); }
 .slot-hint { font-size: 0.74rem; color: var(--muted); font-weight: 300; margin-top: 4px; }
 .slots-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
-.slot {
-  padding: 14px 10px; border-radius: 10px; text-align: center;
-  font-size: 0.8rem; font-weight: 500; cursor: pointer;
-  border: 1.5px solid transparent; transition: all 0.22s;
-  position: relative;
-}
+.slot { padding: 14px 10px; border-radius: 10px; text-align: center; font-size: 0.8rem; font-weight: 500; cursor: pointer; border: 1.5px solid transparent; transition: all 0.22s; position: relative; }
 .slot-open { background: var(--open-bg); color: var(--open-fg); border-color: rgba(26,107,60,0.18); }
 .slot-open:hover { background: #b8f0d0; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(26,107,60,0.15); }
 .slot-busy { background: var(--busy-bg); color: var(--busy-fg); cursor: not-allowed; }
 .slot-busy::after { content: 'Booked'; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); font-size: 0.48rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(139,26,60,0.55); }
 .slot.picked { background: var(--neon) !important; color: white !important; border-color: var(--neon) !important; box-shadow: 0 6px 18px var(--neon-g); }
 .slot-time { display: block; font-size: 0.84rem; font-weight: 600; }
-.slot-bar {
-  margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.06);
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-}
+.slot-bar { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .picked-lbl { font-size: 0.76rem; color: var(--muted); }
 .picked-lbl strong { color: var(--neon); font-weight: 600; }
-.btn-continue {
-  padding: 11px 26px; background: var(--neon); color: white; border: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
-  border-radius: 8px; cursor: pointer;
-  box-shadow: 0 4px 16px var(--neon-g); transition: all 0.25s;
-}
+.btn-continue { padding: 11px 26px; background: var(--neon); color: white; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 16px var(--neon-g); transition: all 0.25s; }
 .btn-continue:hover { background: var(--neon2); transform: translateY(-2px); }
 
-/* ═══════════════════════
-   3. PRICES / SERVICES
-═══════════════════════ */
+/* ═══ PRICES ═══ */
 .prices-section { background: var(--bg); }
 .prices-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
 .prices-note { max-width: 280px; font-size: 0.84rem; color: var(--muted); font-weight: 300; line-height: 1.8; text-align: right; }
-.prices-table {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-}
-.price-card {
-  background: var(--card); border: 1px solid rgba(255,255,255,0.9);
-  border-radius: 20px; padding: 36px 30px 30px;
-  box-shadow: 0 4px 22px rgba(0,0,0,0.06);
-  backdrop-filter: blur(10px);
-  transition: all 0.32s;
-  position: relative; overflow: hidden;
-}
-.price-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--gold2));
-  transform: scaleX(0); transform-origin: left;
-  transition: transform 0.35s ease;
-}
+.prices-table { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.price-card { background: var(--card); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; padding: 36px 30px 30px; box-shadow: 0 4px 22px rgba(0,0,0,0.06); backdrop-filter: blur(10px); transition: all 0.32s; position: relative; overflow: hidden; }
+.price-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold2)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
 .price-card:hover::before { transform: scaleX(1); }
 .price-card:hover { transform: translateY(-5px); box-shadow: 0 18px 48px rgba(0,0,0,0.1); }
-.price-card.featured {
-  border-color: rgba(255,26,140,0.18);
-  background: linear-gradient(155deg, rgba(255,255,255,0.92), rgba(255,240,248,0.85));
-}
+.price-card.featured { border-color: rgba(255,26,140,0.18); background: linear-gradient(155deg, rgba(255,255,255,0.92), rgba(255,240,248,0.85)); }
 .price-card.featured::before { background: linear-gradient(90deg, var(--neon), var(--neon2)); transform: scaleX(1); }
 .pc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-.pc-icon {
-  width: 48px; height: 48px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.3rem;
-  box-shadow: 0 4px 16px var(--gold-g);
-}
-.pc-badge {
-  font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
-  font-weight: 600; padding: 4px 11px; border-radius: 20px;
-}
+.pc-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 4px 16px var(--gold-g); }
+.pc-badge { font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; padding: 4px 11px; border-radius: 20px; }
 .badge-pop { background: rgba(255,26,140,0.1); color: var(--neon); }
 .badge-new { background: rgba(201,168,76,0.14); color: #7a5a1a; }
 .badge-std { background: rgba(0,0,0,0.06); color: var(--muted); }
-.pc-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.3rem; font-weight: 700; color: var(--black); margin-bottom: 8px;
-}
+.pc-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--black); margin-bottom: 8px; }
 .pc-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 22px; }
 .pc-footer { display: flex; align-items: flex-end; justify-content: space-between; }
-.pc-price {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.2rem; font-weight: 700; color: var(--black); line-height: 1;
-}
+.pc-price { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--black); line-height: 1; }
 .pc-price sup { font-size: 1rem; color: var(--neon); vertical-align: super; font-family: 'DM Sans', sans-serif; font-weight: 600; }
 .pc-dur { font-size: 0.68rem; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; background: rgba(201,168,76,0.1); padding: 5px 11px; border-radius: 20px; }
 
-/* ═══════════════════════
-   FOOTER
-═══════════════════════ */
-footer {
-  background: var(--black);
-  padding: 72px 64px 34px;
-}
-.foot-grid {
-  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 52px; margin-bottom: 52px;
-}
-.foot-logo-txt {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.55rem; font-weight: 900;
-  color: #ff1a8c;
-  text-shadow:
-    0 0 4px #fff,
-    0 0 10px #ff1a8c,
-    0 0 22px #ff1a8c,
-    0 0 46px #ff1a8c,
-    0 0 80px rgba(255,26,140,0.4);
-  animation: neonFlicker 4s ease-in-out infinite;
-  display: block; margin-bottom: 12px;
-  text-decoration: none;
-}
+/* ═══ FOOTER ═══ */
+footer { background: var(--black); padding: 72px 64px 34px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 52px; margin-bottom: 52px; }
+.foot-logo-txt { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 900; color: #ff1a8c; text-shadow: 0 0 4px #fff, 0 0 10px #ff1a8c, 0 0 22px #ff1a8c, 0 0 46px #ff1a8c, 0 0 80px rgba(255,26,140,0.4); animation: neonFlicker 4s ease-in-out infinite; display: block; margin-bottom: 12px; text-decoration: none; }
 .foot-about { font-size: 0.8rem; color: rgba(255,250,252,0.38); font-weight: 300; line-height: 1.7; margin-bottom: 24px; max-width: 230px; }
 .foot-soc { display: flex; gap: 9px; }
-.foot-soc a {
-  width: 36px; height: 36px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.85rem; text-decoration: none;
-  box-shadow: 0 3px 12px var(--gold-g); transition: transform 0.2s;
-}
+.foot-soc a { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; text-decoration: none; box-shadow: 0 3px 12px var(--gold-g); transition: transform 0.2s; }
 .foot-soc a:hover { transform: translateY(-3px); }
 .foot-col-h { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
 .foot-links { display: flex; flex-direction: column; gap: 11px; }
@@ -604,207 +240,77 @@ footer {
 .foot-links a:hover { color: var(--neon); }
 .foot-contact { display: flex; flex-direction: column; gap: 13px; }
 .fc-row { display: flex; gap: 11px; align-items: flex-start; }
-.fc-icon {
-  width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.72rem;
-}
+.fc-icon { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; }
 .fc-txt { font-size: 0.77rem; color: rgba(255,250,252,0.38); font-weight: 300; line-height: 1.6; }
-.foot-bar {
-  border-top: 1px solid rgba(255,255,255,0.05);
-  padding-top: 26px; display: flex; align-items: center; justify-content: space-between;
-}
+.foot-bar { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 26px; display: flex; align-items: center; justify-content: space-between; }
 .foot-copy { font-size: 0.66rem; color: rgba(255,255,255,0.18); letter-spacing: 0.08em; }
 .foot-heart { font-size: 0.75rem; color: var(--neon); }
 
 /* ═══ GALLERY ═══ */
 .gallery-section { background: var(--bg2); }
-.gallery-tabs {
-  display: flex; gap: 10px; flex-wrap: wrap; margin: 36px 0 40px;
-}
-.gtab {
-  padding: 10px 22px; border-radius: 30px;
-  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
-  font-weight: 600; cursor: pointer; border: 1.5px solid rgba(0,0,0,0.1);
-  background: rgba(255,255,255,0.7); color: var(--muted);
-  transition: all 0.22s; user-select: none;
-}
+.gallery-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 36px 0 40px; }
+.gtab { padding: 10px 22px; border-radius: 30px; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; cursor: pointer; border: 1.5px solid rgba(0,0,0,0.1); background: rgba(255,255,255,0.7); color: var(--muted); transition: all 0.22s; user-select: none; }
 .gtab:hover { border-color: var(--gold); color: var(--black); }
 .gtab.active { background: var(--neon); color: white; border-color: var(--neon); box-shadow: 0 4px 16px var(--neon-g); }
-.gallery-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-}
 .gallery-panel { display: none; }
 .gallery-panel.visible { display: block; }
-
-/* ── SLIDER ── */
 .slider-wrap { position: relative; overflow: hidden; }
-.slider-track {
-  display: flex;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  gap: 20px;
-}
-.gal-card {
-  flex: 0 0 calc(33.333% - 14px);
-  background: var(--card); border: 1px solid rgba(255,255,255,0.92);
-  border-radius: 20px; overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-  transition: box-shadow 0.3s, transform 0.3s;
-  cursor: pointer; position: relative;
-}
+.slider-track { display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); gap: 20px; }
+.gal-card { flex: 0 0 calc(33.333% - 14px); background: var(--card); border: 1px solid rgba(255,255,255,0.92); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: box-shadow 0.3s, transform 0.3s; cursor: pointer; position: relative; }
 .gal-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(255,26,140,0.13); }
-.gal-img-wrap {
-  width: 100%; aspect-ratio: 3/4;
-  background: linear-gradient(145deg, var(--bg3), var(--bg2));
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; position: relative; overflow: hidden;
-}
-.gal-img-wrap img {
-  width: 100%; height: 100%; object-fit: cover;
-  position: absolute; inset: 0; display: none;
-}
+.gal-img-wrap { width: 100%; aspect-ratio: 3/4; background: linear-gradient(145deg, var(--bg3), var(--bg2)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden; }
+.gal-img-wrap img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: none; }
 .gal-img-wrap img.loaded { display: block; }
-.gal-upload-hint {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  pointer-events: none;
-}
-.gal-upload-icon {
-  width: 52px; height: 52px; border-radius: 14px;
-  background: linear-gradient(135deg, var(--gold), var(--gold2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.4rem; box-shadow: 0 4px 16px var(--gold-g);
-}
+.gal-upload-hint { display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.gal-upload-icon { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 16px var(--gold-g); }
 .gal-hint-txt { font-size: 0.72rem; color: var(--muted); font-weight: 400; text-align: center; line-height: 1.5; }
 .gal-hint-txt strong { display: block; color: var(--black); font-size: 0.8rem; margin-bottom: 2px; }
 .gal-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 .gal-footer { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
 .gal-label { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--black); }
 .gal-price { font-size: 0.75rem; font-weight: 600; color: var(--neon); }
-.gal-remove {
-  position: absolute; top: 10px; right: 10px;
-  width: 28px; height: 28px; border-radius: 50%;
-  background: rgba(255,26,140,0.9); color: white; border: none;
-  font-size: 0.75rem; cursor: pointer; display: none;
-  align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(255,26,140,0.35); z-index: 5;
-}
+.gal-remove { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,26,140,0.9); color: white; border: none; font-size: 0.75rem; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(255,26,140,0.35); z-index: 5; }
 .gal-card:hover .gal-remove { display: flex; }
-.slider-controls {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: 28px; flex-wrap: wrap; gap: 14px;
-}
+.slider-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; flex-wrap: wrap; gap: 14px; }
 .slider-arrows { display: flex; gap: 10px; }
-.sarr {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--card); border: 1.5px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.1rem; cursor: pointer; color: var(--black);
-  transition: all 0.25s; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-  user-select: none;
-}
+.sarr { width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; color: var(--black); transition: all 0.25s; box-shadow: 0 2px 12px rgba(0,0,0,0.07); user-select: none; }
 .sarr:hover { background: var(--neon); color: white; border-color: var(--neon); box-shadow: 0 4px 18px var(--neon-g); }
 .sarr.disabled { opacity: 0.28; pointer-events: none; }
 .slider-dots { display: flex; gap: 7px; align-items: center; }
-.sdot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: rgba(0,0,0,0.15); transition: all 0.3s; cursor: pointer;
-}
+.sdot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,0.15); transition: all 0.3s; cursor: pointer; }
 .sdot.active { background: var(--neon); width: 22px; border-radius: 4px; }
 .slider-count { font-size: 0.68rem; letter-spacing: 0.18em; color: var(--muted); font-weight: 500; }
-.gallery-note {
-  margin-top: 24px; padding: 16px 20px;
-  background: rgba(255,255,255,0.6); border-radius: 12px;
-  border: 1px solid var(--border);
-  font-size: 0.76rem; color: var(--muted); font-weight: 300; line-height: 1.7;
-  text-align: center;
-}
+.gallery-note { margin-top: 24px; padding: 16px 20px; background: rgba(255,255,255,0.6); border-radius: 12px; border: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); font-weight: 300; line-height: 1.7; text-align: center; }
 .gallery-note strong { color: var(--black); font-weight: 600; }
-@media (max-width: 920px) { .gal-card { flex: 0 0 calc(50% - 10px); } }
-@media (max-width: 560px)  { .gal-card { flex: 0 0 82%; } }
 
-/* ═══════════════════════
-   OVERLAYS
-═══════════════════════ */
-.load-ov {
-  display: none; position: fixed; inset: 0; z-index: 9999;
-  background: rgba(252,232,240,0.92); backdrop-filter: blur(18px);
-  flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-}
+/* ═══ OVERLAYS ═══ */
+.load-ov { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(252,232,240,0.92); backdrop-filter: blur(18px); flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
 .load-ov.on { display: flex; }
-.spin-ring {
-  width: 52px; height: 52px; border-radius: 50%;
-  border: 2.5px solid rgba(255,26,140,0.15); border-top-color: var(--neon);
-  animation: spin 0.85s linear infinite;
-}
+.spin-ring { width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid rgba(255,26,140,0.15); border-top-color: var(--neon); animation: spin 0.85s linear infinite; }
 .load-lbl { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
-
-.suc-ov {
-  display: none; position: fixed; inset: 0; z-index: 9999;
-  background: rgba(252,232,240,0.97); backdrop-filter: blur(22px);
-  flex-direction: column; align-items: center; justify-content: center;
-  gap: 24px; text-align: center; padding: 48px;
-}
+.suc-ov { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(252,232,240,0.97); backdrop-filter: blur(22px); flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; padding: 48px; }
 .suc-ov.on { display: flex; }
 .suc-icon { font-size: 4.5rem; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
-.suc-h {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; color: var(--black);
-}
+.suc-h { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; color: var(--black); }
 .suc-h em { color: var(--neon); font-style: italic; text-shadow: 0 0 18px var(--neon-g); }
 .suc-body { font-size: 0.88rem; color: var(--muted); max-width: 460px; line-height: 1.9; font-weight: 300; }
-.suc-sms {
-  background: var(--black); border-radius: 18px; padding: 26px 30px;
-  max-width: 390px; width: 100%; text-align: left; position: relative;
-}
-.suc-sms::before {
-  content: 'SMS SENT';
-  position: absolute; top: -8px; left: 20px;
-  font-size: 0.52rem; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--gold); background: var(--black); padding: 0 10px;
-}
+.suc-sms { background: var(--black); border-radius: 18px; padding: 26px 30px; max-width: 390px; width: 100%; text-align: left; position: relative; }
+.suc-sms::before { content: 'SMS SENT'; position: absolute; top: -8px; left: 20px; font-size: 0.52rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); background: var(--black); padding: 0 10px; }
 .sms-body { font-size: 0.8rem; line-height: 1.8; color: rgba(255,250,252,0.6); font-weight: 300; }
 .sms-body strong { color: var(--gold2); font-weight: 500; }
-.suc-close {
-  padding: 13px 42px; background: var(--neon); color: white; border: none;
-  border-radius: 3px; font-family: 'DM Sans', sans-serif;
-  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
-  cursor: pointer; box-shadow: 0 6px 22px var(--neon-g); transition: all 0.28s;
-}
+.suc-close { padding: 13px 42px; background: var(--neon); color: white; border: none; border-radius: 3px; font-family: 'DM Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; cursor: pointer; box-shadow: 0 6px 22px var(--neon-g); transition: all 0.28s; }
 .suc-close:hover { background: var(--neon2); transform: translateY(-2px); }
 
-/* ═══════════════════════
-   KEYFRAMES
-═══════════════════════ */
+/* ═══ KEYFRAMES ═══ */
 @keyframes neonFlicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% {
-    text-shadow:
-      0 0 4px #fff,
-      0 0 10px #ff1a8c,
-      0 0 22px #ff1a8c,
-      0 0 46px #ff1a8c,
-      0 0 80px rgba(255,26,140,0.5),
-      0 0 120px rgba(255,26,140,0.25);
-    color: #ff1a8c;
-  }
-  20%, 24%, 55% {
-    text-shadow: 0 0 2px #ff1a8c;
-    color: rgba(255,26,140,0.75);
-  }
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { text-shadow: 0 0 4px #fff, 0 0 10px #ff1a8c, 0 0 22px #ff1a8c, 0 0 46px #ff1a8c, 0 0 80px rgba(255,26,140,0.5), 0 0 120px rgba(255,26,140,0.25); color: #ff1a8c; }
+  20%, 24%, 55% { text-shadow: 0 0 2px #ff1a8c; color: rgba(255,26,140,0.75); }
 }
 @keyframes tickerAnim { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes spin { to { transform: rotate(360deg); } }
-@keyframes popIn {
-  0%  { transform: scale(0.3); opacity: 0; }
-  70% { transform: scale(1.1); }
-  100%{ transform: scale(1); opacity: 1; }
-}
+@keyframes popIn { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
 
-/* ═══════════════════════
-   RESPONSIVE
-═══════════════════════ */
+/* ═══ RESPONSIVE ═══ */
 @media (max-width: 920px) {
   nav { grid-template-columns: auto 1fr auto; padding: 18px 20px; }
   nav.scrolled { padding: 13px 20px; }
@@ -830,62 +336,57 @@ footer {
   .chip-grid { grid-template-columns: repeat(2,1fr); }
   .slots-grid { grid-template-columns: repeat(2,1fr); }
   .hours-grid { grid-template-columns: 1fr; }
+  .gal-card { flex: 0 0 calc(50% - 10px); }
 }
+@media (max-width: 560px) { .gal-card { flex: 0 0 82%; } }
 </style>
+
 <script src="https://js.stripe.com/v3/"></script>
-<!-- Firebase -->
+
+<!-- ═══════════════════════════════════════════════════════
+     FIREBASE — already configured with your project keys
+════════════════════════════════════════════════════════ -->
 <script type="module">
-// ════════════════════════════════════════════════════
-//  PASTE YOUR FIREBASE CONFIG HERE
-//  → firebase.google.com → Your Project → Project Settings → Web App → SDK snippet
-// ════════════════════════════════════════════════════
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getDatabase, ref, set, get, onValue, child } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { initializeApp }                        from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase, ref, set, onValue }       from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDpaihvzMlgYzaipAfd_szUA63PMWAhR4k",
-  authDomain: "dannassnailz-ffea0.firebaseapp.com",
-  projectId: "dannassnailz-ffea0",
-  storageBucket: "dannassnailz-ffea0.firebasestorage.app",
+  apiKey:            "AIzaSyDpaihvzMlgYzaipAfd_szUA63PMWAhR4k",
+  authDomain:        "dannassnailz-ffea0.firebaseapp.com",
+  databaseURL:       "https://dannassnailz-ffea0-default-rtdb.firebaseio.com",
+  projectId:         "dannassnailz-ffea0",
+  storageBucket:     "dannassnailz-ffea0.firebasestorage.app",
   messagingSenderId: "320322610068",
-  appId: "1:320322610068:web:e177c74eae551db6d9a581"
+  appId:             "1:320322610068:web:e177c74eae551db6d9a581"
 };
+
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
-// ── Expose to global scope so non-module functions can call them ──
+window._fbDB    = db;
 window._fbRef   = ref;
 window._fbSet   = set;
-window._fbGet   = get;
-window._fbChild = child;
-window._fbDB    = db;
-window._fbOnValue = onValue;
-window._fbReady   = true;
+window._fbReady = true;
 
-// ── Listen to ALL bookings in real time ──
-// Any change in the database instantly updates every open browser
-const bookingsRef = ref(db, 'bookings');
-onValue(bookingsRef, (snapshot) => {
-  window._fbBookings = snapshot.val() || {};
-  // Refresh calendar and open slot panel if a day is selected
-  if (typeof renderCal === 'function') renderCal();
-  if (window._selDate && typeof buildSlotUI === 'function') {
+// Live listener — updates calendar on every device instantly
+onValue(ref(db, 'bookings'), (snap) => {
+  window._fbBookings = snap.val() || {};
+  if (typeof renderCal    === 'function') renderCal();
+  if (window._selDate && typeof buildSlotUI === 'function')
     buildSlotUI(window._selDate.y, window._selDate.m, window._selDate.d);
-  }
 });
 
-// ── Save booking to Firebase ──
-window.fbSaveBooking = async function(dateStr, time, data) {
-  const key = `${dateStr}_${time.replace(/[: ]/g,'')}`;
+window.fbSaveBooking = async (ds, time, data) => {
+  const key = `${ds}_${time.replace(/[: ]/g,'')}`;
   await set(ref(db, `bookings/${key}`), data);
 };
 
-// ── Check if slot is booked (from live cache) ──
-window.fbIsBooked = function(dateStr, time) {
-  const key = `${dateStr}_${time.replace(/[: ]/g,'')}`;
+window.fbIsBooked = (ds, time) => {
+  const key = `${ds}_${time.replace(/[: ]/g,'')}`;
   return !!(window._fbBookings && window._fbBookings[key]);
 };
 </script>
+
 </head>
 <body>
 
@@ -911,18 +412,16 @@ window.fbIsBooked = function(dateStr, time) {
   <button class="suc-close" onclick="closeSuc()">Back to Home</button>
 </div>
 
-<!-- ═══ NAV ═══ -->
+<!-- NAV -->
 <nav id="nav">
   <div class="nav-left">
     <a href="#book">Book</a>
     <a href="#availability">Availability</a>
   </div>
-
   <a href="#" class="nav-logo-center">
     <span class="logo-main">DANNASS.NAILZ</span>
     <span class="logo-tag">Luxury Nail Studio</span>
   </a>
-
   <div class="nav-right">
     <a href="#prices">Prices</a>
     <a href="#gallery">Gallery</a>
@@ -930,35 +429,20 @@ window.fbIsBooked = function(dateStr, time) {
   </div>
 </nav>
 
-<!-- ═══ HERO ═══ -->
+<!-- HERO -->
 <section class="hero">
   <div class="hero-kicker">Luxury Nail Artistry</div>
-  <h1 class="hero-h1">
-    <span class="stroke">Nail</span><br>
-    Your <span class="pink">Look.</span>
-  </h1>
+  <h1 class="hero-h1"><span class="stroke">Nail</span><br>Your <span class="pink">Look.</span></h1>
   <p class="hero-sub">Precision. Artistry. Care. Every appointment at DANNASS.NAILZ is crafted entirely around you — with premium products and an unforgettable finish.</p>
   <div class="hero-btns">
     <a href="#book" class="btn-fill">Book Appointment</a>
     <a href="#availability" class="btn-ghost">Check Availability</a>
   </div>
   <div class="hero-stats">
-    <div class="hstat">
-      <span class="hstat-num">300<em>+</em></span>
-      <div class="hstat-lbl">Clients Served</div>
-    </div>
-    <div class="hstat">
-      <span class="hstat-num">5<em>★</em></span>
-      <div class="hstat-lbl">Rating</div>
-    </div>
-    <div class="hstat">
-      <span class="hstat-num">4<em>yr</em></span>
-      <div class="hstat-lbl">Experience</div>
-    </div>
-    <div class="hstat">
-      <span class="hstat-num">6<em>+</em></span>
-      <div class="hstat-lbl">Services</div>
-    </div>
+    <div class="hstat"><span class="hstat-num">300<em>+</em></span><div class="hstat-lbl">Clients Served</div></div>
+    <div class="hstat"><span class="hstat-num">5<em>★</em></span><div class="hstat-lbl">Rating</div></div>
+    <div class="hstat"><span class="hstat-num">4<em>yr</em></span><div class="hstat-lbl">Experience</div></div>
+    <div class="hstat"><span class="hstat-num">6<em>+</em></span><div class="hstat-lbl">Services</div></div>
   </div>
 </section>
 
@@ -990,15 +474,13 @@ window.fbIsBooked = function(dateStr, time) {
   </div>
 </div>
 
-<!-- ═══════════════════════
-     1. BOOKING FORM
-═══════════════════════ -->
+<!-- 1. BOOKING -->
 <section class="booking-section section" id="book">
   <div class="book-layout">
     <div class="book-left">
       <div class="eyebrow">Step 01</div>
       <h2 class="section-title">Book Your<br><em>Appointment</em></h2>
-      <p class="book-desc">Fill in the form and we'll send you an instant SMS confirmation. You'll also receive a reminder 24 hours before your visit. Danna gets notified the moment you book.</p>
+      <p class="book-desc">Fill in the form and we'll confirm your booking instantly. You'll receive a reminder 24 hours before your visit. Danna gets notified the moment you book.</p>
       <div class="info-list">
         <div class="info-row">
           <div class="ir-icon">📞</div>
@@ -1015,7 +497,6 @@ window.fbIsBooked = function(dateStr, time) {
         <div class="cp-time" id="cpTime">—</div>
       </div>
     </div>
-
     <div class="form-card">
       <div class="form-stack">
         <div class="f2">
@@ -1040,11 +521,11 @@ window.fbIsBooked = function(dateStr, time) {
           </div>
         </div>
         <div class="fg">
-          <label>Service</label>
+          <label>Nail Length</label>
           <div class="chip-grid">
             <div class="chip" data-v="XS Nails — $30" onclick="toggleChip(this)">XS — $30</div>
             <div class="chip" data-v="Short — $35" onclick="toggleChip(this)">Short — $35</div>
-            <div class="chip" data-v="Medium / Medium Long — $50" onclick="toggleChip(this)">Medium — $50</div>
+            <div class="chip" data-v="Medium — $50" onclick="toggleChip(this)">Medium — $50</div>
             <div class="chip" data-v="Long — $55" onclick="toggleChip(this)">Long — $55</div>
             <div class="chip" data-v="XL — $60" onclick="toggleChip(this)">XL — $60</div>
             <div class="chip" data-v="XLL or Longer — $70–$85" onclick="toggleChip(this)">XLL+ — $70–$85</div>
@@ -1053,18 +534,17 @@ window.fbIsBooked = function(dateStr, time) {
         <div class="fg"><label>Notes</label><textarea id="bNotes" placeholder="Nail inspo, special requests, anything for Danna…"></textarea></div>
         <div class="divider-line"><span>SMS Notifications</span></div>
         <div class="sms-note"><strong>Included with every booking.</strong> You'll receive an instant confirmation text and a reminder 24 hours before your appointment. Danna also receives an alert for every new booking.</div>
-
         <div class="divider-line"><span>Deposit & Cancellation</span></div>
         <div class="deposit-box">
           <div class="deposit-title">
             <div class="lock-icon">🔒</div>
             $10 Deposit Required to Confirm
           </div>
-          <p class="deposit-desc">A $10 deposit is required to secure your appointment. This amount is applied toward your total service cost on the day of your visit.</p>
+          <p class="deposit-desc">A $10 deposit secures your appointment and is applied toward your total service cost on the day of your visit.</p>
           <div class="policy-box">
             <p style="margin-bottom:10px;"><strong>Cancellation Policy</strong></p>
             <p style="margin-bottom:8px;">✅ <strong>Full refund</strong> if you cancel <strong>2+ days (48 hrs)</strong> before your appointment.</p>
-            <p style="margin-bottom:8px;">❌ <strong>No refund</strong> if you cancel within <strong>24 hours</strong> of your appointment time.</p>
+            <p style="margin-bottom:8px;">❌ <strong>No refund</strong> if you cancel within <strong>24 hours</strong> of your appointment.</p>
             <p>❌ <strong>No refund</strong> for <strong>no-shows</strong> — deposit is forfeited.</p>
           </div>
           <div class="fg" style="margin-bottom:14px;">
@@ -1084,14 +564,11 @@ window.fbIsBooked = function(dateStr, time) {
   </div>
 </section>
 
-<!-- ═══════════════════════
-     2. AVAILABILITY
-═══════════════════════ -->
+<!-- 2. AVAILABILITY -->
 <section class="cal-section section section-alt" id="availability">
   <div class="eyebrow">Step 02</div>
   <h2 class="section-title">Check <em>Availability</em></h2>
   <div class="cal-layout">
-
     <div>
       <div class="cal-card">
         <div class="cal-nav-row">
@@ -1113,7 +590,6 @@ window.fbIsBooked = function(dateStr, time) {
           <div class="leg"><div class="leg-sq" style="background:var(--neon)"></div> Selected</div>
         </div>
       </div>
-
       <div class="hours-card">
         <div class="eyebrow" style="margin-bottom:4px">Studio Hours</div>
         <div class="hours-grid">
@@ -1127,7 +603,6 @@ window.fbIsBooked = function(dateStr, time) {
         </div>
       </div>
     </div>
-
     <div class="slots-panel" id="slotsPanel">
       <div class="no-sel" id="noSelMsg">
         <div class="no-sel-icon">📅</div>
@@ -1145,13 +620,10 @@ window.fbIsBooked = function(dateStr, time) {
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- ═══════════════════════
-     3. PRICES
-═══════════════════════ -->
+<!-- 3. PRICES -->
 <section class="prices-section section" id="prices">
   <div class="prices-intro">
     <div>
@@ -1162,79 +634,42 @@ window.fbIsBooked = function(dateStr, time) {
   </div>
   <div class="prices-table">
     <div class="price-card featured">
-      <div class="pc-top">
-        <div class="pc-icon">💅</div>
-        <span class="pc-badge badge-std">XS</span>
-      </div>
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-std">XS</span></div>
       <div class="pc-name">XS Nails</div>
       <p class="pc-desc">Super short and clean — perfectly shaped acrylic overlay for a natural, polished finish.</p>
-      <div class="pc-footer">
-        <div class="pc-price"><sup>$</sup>30</div>
-        <span class="pc-dur">Full Set</span>
-      </div>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>30</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card">
-      <div class="pc-top">
-        <div class="pc-icon">💅</div>
-        <span class="pc-badge badge-std">Short</span>
-      </div>
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-std">Short</span></div>
       <div class="pc-name">Short</div>
       <p class="pc-desc">A classic short length — neat, strong, and effortlessly stylish for everyday wear.</p>
-      <div class="pc-footer">
-        <div class="pc-price"><sup>$</sup>35</div>
-        <span class="pc-dur">Full Set</span>
-      </div>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>35</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card featured">
-      <div class="pc-top">
-        <div class="pc-icon">💅</div>
-        <span class="pc-badge badge-pop">Most Popular</span>
-      </div>
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-pop">Most Popular</span></div>
       <div class="pc-name">Medium / Medium Long</div>
       <p class="pc-desc">The sweet spot — versatile, flattering, and perfect for showing off nail art and color.</p>
-      <div class="pc-footer">
-        <div class="pc-price"><sup>$</sup>50</div>
-        <span class="pc-dur">Full Set</span>
-      </div>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>50</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card">
-      <div class="pc-top">
-        <div class="pc-icon">💅</div>
-        <span class="pc-badge badge-std">Long</span>
-      </div>
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-std">Long</span></div>
       <div class="pc-name">Long</div>
       <p class="pc-desc">Bold and beautiful — long acrylics sculpted for maximum impact and statement looks.</p>
-      <div class="pc-footer">
-        <div class="pc-price"><sup>$</sup>55</div>
-        <span class="pc-dur">Full Set</span>
-      </div>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>55</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card">
-      <div class="pc-top">
-        <div class="pc-icon">💅</div>
-        <span class="pc-badge badge-new">XL</span>
-      </div>
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-new">XL</span></div>
       <div class="pc-name">XL</div>
       <p class="pc-desc">Extra long glamour — dramatic length that commands attention in any room you walk into.</p>
-      <div class="pc-footer">
-        <div class="pc-price"><sup>$</sup>60</div>
-        <span class="pc-dur">Full Set</span>
-      </div>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>60</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card featured">
-      <div class="pc-top">
-        <div class="pc-icon">💅</div>
-        <span class="pc-badge badge-new">XLL+</span>
-      </div>
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-new">XLL+</span></div>
       <div class="pc-name">XLL or Longer</div>
       <p class="pc-desc">For the boldest looks — ultra-long sculpted acrylics starting at $70, up to $85 for the longest styles.</p>
-      <div class="pc-footer">
-        <div class="pc-price"><sup>$</sup>70<span style="font-size:1rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:300"> – $85</span></div>
-        <span class="pc-dur">Full Set</span>
-      </div>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>70<span style="font-size:1rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:300"> – $85</span></div><span class="pc-dur">Full Set</span></div>
     </div>
   </div>
-
   <!-- EXTRAS -->
   <div style="margin-top:56px;">
     <div class="eyebrow" style="margin-bottom:20px;">Add-Ons &amp; Extras</div>
@@ -1268,11 +703,10 @@ window.fbIsBooked = function(dateStr, time) {
   </div>
 </section>
 
-<!-- ═══ GALLERY ═══ -->
+<!-- GALLERY -->
 <section class="gallery-section section" id="gallery">
   <div class="eyebrow">Portfolio</div>
   <h2 class="section-title">Examples by <em>Length</em></h2>
-
   <div class="gallery-tabs">
     <div class="gtab active" onclick="switchTab('all',this)">All</div>
     <div class="gtab" onclick="switchTab('xs',this)">XS — $30</div>
@@ -1282,110 +716,17 @@ window.fbIsBooked = function(dateStr, time) {
     <div class="gtab" onclick="switchTab('xl',this)">XL — $60</div>
     <div class="gtab" onclick="switchTab('xll',this)">XLL+ — $70–$85</div>
   </div>
-
-  <!-- ALL -->
-  <div class="gallery-panel visible" id="panel-all">
-    <div class="slider-wrap">
-      <div class="slider-track" id="track-all"></div>
-    </div>
-    <div class="slider-controls">
-      <div class="slider-arrows">
-        <div class="sarr" id="prev-all" onclick="slide('all',-1)">&#8592;</div>
-        <div class="sarr" id="next-all" onclick="slide('all',1)">&#8594;</div>
-      </div>
-      <div class="slider-dots" id="dots-all"></div>
-      <div class="slider-count" id="count-all">1 / 6</div>
-    </div>
-  </div>
-  <!-- XS -->
-  <div class="gallery-panel" id="panel-xs">
-    <div class="slider-wrap">
-      <div class="slider-track" id="track-xs"></div>
-    </div>
-    <div class="slider-controls">
-      <div class="slider-arrows">
-        <div class="sarr" id="prev-xs" onclick="slide('xs',-1)">&#8592;</div>
-        <div class="sarr" id="next-xs" onclick="slide('xs',1)">&#8594;</div>
-      </div>
-      <div class="slider-dots" id="dots-xs"></div>
-      <div class="slider-count" id="count-xs">1 / 3</div>
-    </div>
-  </div>
-  <!-- SHORT -->
-  <div class="gallery-panel" id="panel-short">
-    <div class="slider-wrap">
-      <div class="slider-track" id="track-short"></div>
-    </div>
-    <div class="slider-controls">
-      <div class="slider-arrows">
-        <div class="sarr" id="prev-short" onclick="slide('short',-1)">&#8592;</div>
-        <div class="sarr" id="next-short" onclick="slide('short',1)">&#8594;</div>
-      </div>
-      <div class="slider-dots" id="dots-short"></div>
-      <div class="slider-count" id="count-short">1 / 3</div>
-    </div>
-  </div>
-  <!-- MEDIUM -->
-  <div class="gallery-panel" id="panel-medium">
-    <div class="slider-wrap">
-      <div class="slider-track" id="track-medium"></div>
-    </div>
-    <div class="slider-controls">
-      <div class="slider-arrows">
-        <div class="sarr" id="prev-medium" onclick="slide('medium',-1)">&#8592;</div>
-        <div class="sarr" id="next-medium" onclick="slide('medium',1)">&#8594;</div>
-      </div>
-      <div class="slider-dots" id="dots-medium"></div>
-      <div class="slider-count" id="count-medium">1 / 3</div>
-    </div>
-  </div>
-  <!-- LONG -->
-  <div class="gallery-panel" id="panel-long">
-    <div class="slider-wrap">
-      <div class="slider-track" id="track-long"></div>
-    </div>
-    <div class="slider-controls">
-      <div class="slider-arrows">
-        <div class="sarr" id="prev-long" onclick="slide('long',-1)">&#8592;</div>
-        <div class="sarr" id="next-long" onclick="slide('long',1)">&#8594;</div>
-      </div>
-      <div class="slider-dots" id="dots-long"></div>
-      <div class="slider-count" id="count-long">1 / 3</div>
-    </div>
-  </div>
-  <!-- XL -->
-  <div class="gallery-panel" id="panel-xl">
-    <div class="slider-wrap">
-      <div class="slider-track" id="track-xl"></div>
-    </div>
-    <div class="slider-controls">
-      <div class="slider-arrows">
-        <div class="sarr" id="prev-xl" onclick="slide('xl',-1)">&#8592;</div>
-        <div class="sarr" id="next-xl" onclick="slide('xl',1)">&#8594;</div>
-      </div>
-      <div class="slider-dots" id="dots-xl"></div>
-      <div class="slider-count" id="count-xl">1 / 3</div>
-    </div>
-  </div>
-  <!-- XLL -->
-  <div class="gallery-panel" id="panel-xll">
-    <div class="slider-wrap">
-      <div class="slider-track" id="track-xll"></div>
-    </div>
-    <div class="slider-controls">
-      <div class="slider-arrows">
-        <div class="sarr" id="prev-xll" onclick="slide('xll',-1)">&#8592;</div>
-        <div class="sarr" id="next-xll" onclick="slide('xll',1)">&#8594;</div>
-      </div>
-      <div class="slider-dots" id="dots-xll"></div>
-      <div class="slider-count" id="count-xll">1 / 3</div>
-    </div>
-  </div>
-
-  <p class="gallery-note"><strong>Click any card to upload a photo.</strong> Add your own nail examples so clients know exactly what to expect. Use the arrows to slide through. Photos are saved in your browser.</p>
+  <div class="gallery-panel visible" id="panel-all"><div class="slider-wrap"><div class="slider-track" id="track-all"></div></div><div class="slider-controls"><div class="slider-arrows"><div class="sarr" id="prev-all" onclick="slide('all',-1)">&#8592;</div><div class="sarr" id="next-all" onclick="slide('all',1)">&#8594;</div></div><div class="slider-dots" id="dots-all"></div><div class="slider-count" id="count-all">1 / 6</div></div></div>
+  <div class="gallery-panel" id="panel-xs"><div class="slider-wrap"><div class="slider-track" id="track-xs"></div></div><div class="slider-controls"><div class="slider-arrows"><div class="sarr" id="prev-xs" onclick="slide('xs',-1)">&#8592;</div><div class="sarr" id="next-xs" onclick="slide('xs',1)">&#8594;</div></div><div class="slider-dots" id="dots-xs"></div><div class="slider-count" id="count-xs">1 / 3</div></div></div>
+  <div class="gallery-panel" id="panel-short"><div class="slider-wrap"><div class="slider-track" id="track-short"></div></div><div class="slider-controls"><div class="slider-arrows"><div class="sarr" id="prev-short" onclick="slide('short',-1)">&#8592;</div><div class="sarr" id="next-short" onclick="slide('short',1)">&#8594;</div></div><div class="slider-dots" id="dots-short"></div><div class="slider-count" id="count-short">1 / 3</div></div></div>
+  <div class="gallery-panel" id="panel-medium"><div class="slider-wrap"><div class="slider-track" id="track-medium"></div></div><div class="slider-controls"><div class="slider-arrows"><div class="sarr" id="prev-medium" onclick="slide('medium',-1)">&#8592;</div><div class="sarr" id="next-medium" onclick="slide('medium',1)">&#8594;</div></div><div class="slider-dots" id="dots-medium"></div><div class="slider-count" id="count-medium">1 / 3</div></div></div>
+  <div class="gallery-panel" id="panel-long"><div class="slider-wrap"><div class="slider-track" id="track-long"></div></div><div class="slider-controls"><div class="slider-arrows"><div class="sarr" id="prev-long" onclick="slide('long',-1)">&#8592;</div><div class="sarr" id="next-long" onclick="slide('long',1)">&#8594;</div></div><div class="slider-dots" id="dots-long"></div><div class="slider-count" id="count-long">1 / 3</div></div></div>
+  <div class="gallery-panel" id="panel-xl"><div class="slider-wrap"><div class="slider-track" id="track-xl"></div></div><div class="slider-controls"><div class="slider-arrows"><div class="sarr" id="prev-xl" onclick="slide('xl',-1)">&#8592;</div><div class="sarr" id="next-xl" onclick="slide('xl',1)">&#8594;</div></div><div class="slider-dots" id="dots-xl"></div><div class="slider-count" id="count-xl">1 / 3</div></div></div>
+  <div class="gallery-panel" id="panel-xll"><div class="slider-wrap"><div class="slider-track" id="track-xll"></div></div><div class="slider-controls"><div class="slider-arrows"><div class="sarr" id="prev-xll" onclick="slide('xll',-1)">&#8592;</div><div class="sarr" id="next-xll" onclick="slide('xll',1)">&#8594;</div></div><div class="slider-dots" id="dots-xll"></div><div class="slider-count" id="count-xll">1 / 3</div></div></div>
+  <p class="gallery-note"><strong>Click any card to swap a photo.</strong> Use the arrows to slide through all examples.</p>
 </section>
 
-<!-- ═══ FOOTER ═══ -->
+<!-- FOOTER -->
 <footer>
   <div class="foot-grid">
     <div>
@@ -1410,7 +751,7 @@ window.fbIsBooked = function(dateStr, time) {
       <div class="foot-links">
         <a href="#">XS Nails — $30</a>
         <a href="#">Short — $35</a>
-        <a href="#">Medium / Med Long — $50</a>
+        <a href="#">Medium — $50</a>
         <a href="#">Long — $55</a>
         <a href="#">XL — $60</a>
         <a href="#">XLL or Longer — $70–$85</a>
@@ -1419,7 +760,7 @@ window.fbIsBooked = function(dateStr, time) {
       </div>
     </div>
     <div>
-      <div class="foot-col-h">Find Us</div>
+      <div class="foot-col-h">Contact</div>
       <div class="foot-contact">
         <div class="fc-row"><div class="fc-icon">📞</div><span class="fc-txt">(347) 725-7878</span></div>
         <div class="fc-row"><div class="fc-icon">📸</div><span class="fc-txt"><a href="https://www.instagram.com/dannass.nailz/" target="_blank" style="color:rgba(255,250,252,0.38);text-decoration:none;">@dannass.nailz</a></span></div>
@@ -1455,481 +796,277 @@ document.getElementById('bPhone').addEventListener('input', e => {
 /* ─── CHIPS ─── */
 let selectedSvc = [];
 function toggleChip(el) {
-  const v = el.dataset.v;
   el.classList.toggle('on');
-  selectedSvc = el.classList.contains('on')
-    ? [...selectedSvc, v]
-    : selectedSvc.filter(s => s !== v);
+  const v = el.dataset.v;
+  selectedSvc = el.classList.contains('on') ? [...selectedSvc, v] : selectedSvc.filter(s => s !== v);
 }
 
-/* ══════════════════════════════════════════════
-   REAL-TIME BOOKING SYSTEM
-══════════════════════════════════════════════ */
-const APP_API_KEY  = '5kuCQwnv9NM20rswrwe3Bk2JQNo2';
-const ALL_SLOTS    = ['4:00 PM','5:00 PM','6:00 PM','7:00 PM'];
-
+/* ═══════════════════════════════════════
+   REAL-TIME BOOKING — Firebase + localStorage
+═══════════════════════════════════════ */
+const ALL_SLOTS = ['4:00 PM','5:00 PM','6:00 PM','7:00 PM'];
 function _ds(y,m,d){ return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
 
-// ── Slot check: use Firebase live cache if ready, else localStorage fallback ──
 function isSlotBooked(ds, time) {
   if (window._fbReady && window.fbIsBooked) return window.fbIsBooked(ds, time);
-  try {
-    const r = localStorage.getItem(`bookings_date_${ds}`);
-    const d = r ? JSON.parse(r) : {};
-    return !!d[time];
-  } catch(e){ return false; }
+  try { const r=localStorage.getItem(`bd_${ds}`); return !!(r&&JSON.parse(r)[time]); } catch(e){ return false; }
 }
+function getAvailableSlots(ds){ return ALL_SLOTS.filter(t => !isSlotBooked(ds, t)); }
 
-function getAvailableSlots(ds) {
-  return ALL_SLOTS.filter(t => !isSlotBooked(ds, t));
-}
-
-// ── Save booking: Firebase primary, localStorage fallback ──
 async function saveBookingEverywhere(ds, time, data) {
-  // Firebase (real-time, cross-device)
-  if (window._fbReady && window.fbSaveBooking) {
-    await window.fbSaveBooking(ds, time, data);
-  }
-  // localStorage backup
-  try {
-    const key = `bookings_date_${ds}`;
-    const all = JSON.parse(localStorage.getItem(key)||'{}');
-    all[time] = data;
-    localStorage.setItem(key, JSON.stringify(all));
-  } catch(e){}
+  if (window._fbReady && window.fbSaveBooking) await window.fbSaveBooking(ds, time, data);
+  try { const k=`bd_${ds}`; const a=JSON.parse(localStorage.getItem(k)||'{}'); a[time]=data; localStorage.setItem(k,JSON.stringify(a)); } catch(e){}
 }
 
-/* ══════════════════════════════
+/* ═══════════════════
    CALENDAR
-══════════════════════════════ */
-let calY = new Date().getFullYear();
-let calM = new Date().getMonth();
-let selDate = null;
-let selTime = null;
+═══════════════════ */
+let calY=new Date().getFullYear(), calM=new Date().getMonth(), selDate=null, selTime=null;
+Object.defineProperty(window,'_selDate',{get:()=>selDate});
 
-// Expose selDate so Firebase listener can trigger slot refresh
-Object.defineProperty(window, '_selDate', { get: () => selDate });
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-
-function dayStatus(y, m, d) {
-  const dt = new Date(y, m, d);
-  const now = new Date(); now.setHours(0,0,0,0);
-  if (dt < now) return 'past';
-  if (dt.getDay() === 1) return 'closed';
-  const ds    = _ds(y,m,d);
-  const avail = getAvailableSlots(ds);
-  if (avail.length === 0)            return 'busy';
-  if (avail.length < ALL_SLOTS.length) return 'busy';
+function dayStatus(y,m,d){
+  const dt=new Date(y,m,d), now=new Date(); now.setHours(0,0,0,0);
+  if(dt<now) return 'past';
+  if(dt.getDay()===1) return 'closed';
+  const av=getAvailableSlots(_ds(y,m,d));
+  if(av.length===0) return 'busy';
+  if(av.length<ALL_SLOTS.length) return 'busy';
   return 'open';
 }
+function buildSlots(y,m,d){ return ALL_SLOTS.map(t=>({time:t,avail:!isSlotBooked(_ds(y,m,d),t)})); }
 
-function buildSlots(y, m, d) {
-  const ds = _ds(y,m,d);
-  return ALL_SLOTS.map(t => ({ time: t, avail: !isSlotBooked(ds, t) }));
-}
-
-function renderCal() {
-  document.getElementById('calTitle').textContent = `${MONTHS[calM]} ${calY}`;
-  const grid = document.getElementById('calCells');
-  grid.innerHTML = '';
-  const first = new Date(calY, calM, 1).getDay();
-  const total = new Date(calY, calM + 1, 0).getDate();
-  const now   = new Date(); now.setHours(0,0,0,0);
-
-  for (let i = 0; i < first; i++) {
-    const e = document.createElement('div'); e.className = 'cc empty'; grid.appendChild(e);
-  }
-  for (let d = 1; d <= total; d++) {
-    const el = document.createElement('div');
-    const st = dayStatus(calY, calM, d);
-    const isTd = new Date(calY, calM, d).toDateString() === now.toDateString();
-    const isSel = selDate && selDate.d === d && selDate.m === calM && selDate.y === calY;
-    el.className = 'cc ' + st + (isTd ? ' today' : '') + (isSel ? ' sel' : '');
-    el.textContent = d;
-    if (st !== 'past' && st !== 'closed') {
-      el.addEventListener('click', () => pickDay(calY, calM, d));
-    }
-    grid.appendChild(el);
+function renderCal(){
+  document.getElementById('calTitle').textContent=`${MONTHS[calM]} ${calY}`;
+  const g=document.getElementById('calCells'); g.innerHTML='';
+  const first=new Date(calY,calM,1).getDay(), total=new Date(calY,calM+1,0).getDate();
+  const now=new Date(); now.setHours(0,0,0,0);
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cc empty';g.appendChild(e);}
+  for(let d=1;d<=total;d++){
+    const el=document.createElement('div');
+    const st=dayStatus(calY,calM,d);
+    const isTd=new Date(calY,calM,d).toDateString()===now.toDateString();
+    const isSel=selDate&&selDate.d===d&&selDate.m===calM&&selDate.y===calY;
+    el.className='cc '+st+(isTd?' today':'')+(isSel?' sel':'');
+    el.textContent=d;
+    if(st!=='past'&&st!=='closed') el.addEventListener('click',()=>pickDay(calY,calM,d));
+    g.appendChild(el);
   }
 }
 
-function pickDay(y, m, d) {
-  selDate = { y, m, d };
-  selTime = null;
-  document.getElementById('pickedLbl').textContent = 'None';
+function pickDay(y,m,d){
+  selDate={y,m,d}; selTime=null;
+  document.getElementById('pickedLbl').textContent='None';
   renderCal();
-  const dto = new Date(y, m, d);
-  document.getElementById('slotDate').textContent = `${DAYS[dto.getDay()]}, ${MONTHS[m]} ${d}, ${y}`;
-  document.getElementById('noSelMsg').style.display   = 'none';
-  document.getElementById('slotsContent').style.display = 'block';
-  buildSlotUI(y, m, d);
+  const dto=new Date(y,m,d);
+  document.getElementById('slotDate').textContent=`${DAYS[dto.getDay()]}, ${MONTHS[m]} ${d}, ${y}`;
+  document.getElementById('noSelMsg').style.display='none';
+  document.getElementById('slotsContent').style.display='block';
+  buildSlotUI(y,m,d);
 }
 
-function buildSlotUI(y, m, d) {
-  const sg = document.getElementById('slotsGrid');
-  sg.innerHTML = '';
-  buildSlots(y, m, d).forEach(s => {
-    const el = document.createElement('div');
-    el.className = 'slot ' + (s.avail ? 'slot-open' : 'slot-busy') + (selTime === s.time && s.avail ? ' picked' : '');
-    el.innerHTML = `<span class="slot-time">${s.time}</span>`;
-    if (s.avail) el.addEventListener('click', () => {
-      selTime = s.time;
-      document.getElementById('pickedLbl').textContent = s.time;
-      buildSlotUI(y, m, d);
-    });
+function buildSlotUI(y,m,d){
+  const sg=document.getElementById('slotsGrid'); sg.innerHTML='';
+  buildSlots(y,m,d).forEach(s=>{
+    const el=document.createElement('div');
+    el.className='slot '+(s.avail?'slot-open':'slot-busy')+(selTime===s.time&&s.avail?' picked':'');
+    el.innerHTML=`<span class="slot-time">${s.time}</span>`;
+    if(s.avail) el.addEventListener('click',()=>{selTime=s.time;document.getElementById('pickedLbl').textContent=s.time;buildSlotUI(y,m,d);});
     sg.appendChild(el);
   });
 }
 
-function changeMonth(dir) {
-  calM += dir;
-  if (calM > 11) { calM = 0; calY++; }
-  if (calM < 0)  { calM = 11; calY--; }
+function changeMonth(dir){
+  calM+=dir;
+  if(calM>11){calM=0;calY++;} if(calM<0){calM=11;calY--;}
   renderCal();
 }
 
-function applySlot() {
-  if (!selDate || !selTime) return;
-  const { y, m, d } = selDate;
-  const ds = _ds(y, m, d);
-  document.getElementById('bDate').value = ds;
-  const sel = document.getElementById('bTime');
-  for (let i = 0; i < sel.options.length; i++) {
-    if (sel.options[i].text === selTime) { sel.selectedIndex = i; break; }
-  }
-  const dto = new Date(y, m, d);
-  document.getElementById('cpDate').textContent = `${DAYS[dto.getDay()]}, ${MONTHS[m]} ${d}, ${y}`;
-  document.getElementById('cpTime').textContent  = selTime;
-  document.getElementById('calPicked').style.display = 'block';
-  document.querySelector('#book').scrollIntoView({ behavior: 'smooth' });
+function applySlot(){
+  if(!selDate||!selTime) return;
+  const {y,m,d}=selDate, ds=_ds(y,m,d);
+  document.getElementById('bDate').value=ds;
+  const sel=document.getElementById('bTime');
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].text===selTime){sel.selectedIndex=i;break;}}
+  const dto=new Date(y,m,d);
+  document.getElementById('cpDate').textContent=`${DAYS[dto.getDay()]}, ${MONTHS[m]} ${d}, ${y}`;
+  document.getElementById('cpTime').textContent=selTime;
+  document.getElementById('calPicked').style.display='block';
+  document.querySelector('#book').scrollIntoView({behavior:'smooth'});
 }
 
 renderCal();
 
-/* ─── STRIPE SETUP ─── */
-// ⚠️ Replace with your real Stripe publishable key from dashboard.stripe.com
-const STRIPE_KEY = 'pk_test_YOUR_PUBLISHABLE_KEY_HERE';
+/* ═══════════════════
+   STRIPE
+   ▶ Replace 'pk_test_YOUR_STRIPE_KEY' with your real Stripe publishable key
+   ▶ Get it from: stripe.com → Dashboard → Developers → API keys
+═══════════════════ */
+const STRIPE_KEY = 'pk_test_YOUR_STRIPE_KEY_HERE';
 let stripe, cardElement;
 try {
   stripe = Stripe(STRIPE_KEY);
-  const elements = stripe.elements({
-    fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&display=swap' }]
-  });
-  cardElement = elements.create('card', {
-    style: {
-      base: {
-        fontFamily: '"DM Sans", sans-serif',
-        fontSize: '15px',
-        color: '#0f0a0c',
-        fontWeight: '400',
-        '::placeholder': { color: 'rgba(0,0,0,0.3)' }
-      },
-      invalid: { color: '#c0392b' }
-    }
-  });
+  const elements = stripe.elements({ fonts:[{cssSrc:'https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&display=swap'}] });
+  cardElement = elements.create('card',{style:{base:{fontFamily:'"DM Sans",sans-serif',fontSize:'15px',color:'#0f0a0c',fontWeight:'400','::placeholder':{color:'rgba(0,0,0,0.3)'}},invalid:{color:'#c0392b'}}});
   cardElement.mount('#card-element');
-  cardElement.on('change', e => {
-    document.getElementById('card-errors').textContent = e.error ? e.error.message : '';
-  });
+  cardElement.on('change',e=>{document.getElementById('card-errors').textContent=e.error?e.error.message:'';});
 } catch(e) {
-  // Stripe key not yet set — show placeholder message
-  document.getElementById('card-element').innerHTML =
-    '<div style="font-size:0.78rem;color:var(--muted);font-style:italic;padding:4px 0;">Add your Stripe publishable key to enable card payments.</div>';
+  document.getElementById('card-element').innerHTML='<div style="font-size:0.78rem;color:var(--muted);font-style:italic;padding:4px 0;">Add your Stripe publishable key to enable card payments.</div>';
 }
 
-/* ─── BOOK ─── */
-async function doBook() {
-  const first = document.getElementById('bFirst').value.trim();
-  const last  = document.getElementById('bLast').value.trim();
-  const phone = document.getElementById('bPhone').value.trim();
-  const date  = document.getElementById('bDate').value;
-  const time  = document.getElementById('bTime').value;
+/* ═══════════════════
+   BOOK
+═══════════════════ */
+async function doBook(){
+  const first=document.getElementById('bFirst').value.trim();
+  const last=document.getElementById('bLast').value.trim();
+  const phone=document.getElementById('bPhone').value.trim();
+  const date=document.getElementById('bDate').value;
+  const time=document.getElementById('bTime').value;
 
-  if (!first || !last || !phone || !date || !time) {
-    ['bFirst','bLast','bPhone','bDate','bTime'].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el.value.trim()) {
-        el.style.borderColor = 'var(--neon)';
-        el.style.boxShadow = '0 0 0 3px rgba(255,26,140,0.09)';
-        setTimeout(() => { el.style.borderColor=''; el.style.boxShadow=''; }, 2600);
-      }
-    });
-    return;
+  if(!first||!last||!phone||!date||!time){
+    ['bFirst','bLast','bPhone','bDate','bTime'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el.value.trim()){el.style.borderColor='var(--neon)';el.style.boxShadow='0 0 0 3px rgba(255,26,140,0.09)';setTimeout(()=>{el.style.borderColor='';el.style.boxShadow='';},2600);}
+    }); return;
   }
-  if (!selectedSvc.length) { alert('Please select a nail length.'); return; }
+  if(!selectedSvc.length){alert('Please select a nail length.');return;}
 
-  // Real-time double-check against Firebase live cache
-  if (isSlotBooked(date, time)) {
+  if(isSlotBooked(date,time)){
     alert(`Sorry! ${time} on that date was just taken. Please pick another slot.`);
-    if (selDate) buildSlotUI(selDate.y, selDate.m, selDate.d);
-    renderCal();
-    document.getElementById('loadOv').classList.remove('on');
-    return;
+    if(selDate) buildSlotUI(selDate.y,selDate.m,selDate.d);
+    renderCal(); return;
   }
 
   document.getElementById('loadOv').classList.add('on');
-  await new Promise(r => setTimeout(r, 1200));
+  await new Promise(r=>setTimeout(r,1200));
 
-  const fmt   = new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-  const svc   = selectedSvc.join(', ');
-  const email = document.getElementById('bEmail').value.trim();
-  const notes = document.getElementById('bNotes').value.trim();
-
-  const bookingData = {
-    id:            `BK-${Date.now()}`,
-    firstName:     first,
-    lastName:      last,
-    fullName:      `${first} ${last}`,
-    phone,
-    email:         email||'—',
-    date,
-    dateFormatted: fmt,
-    time,
-    service:       svc,
-    notes:         notes||'—',
-    deposit:       '$10',
-    bookedAt:      new Date().toISOString()
+  const fmt=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const svc=selectedSvc.join(', ');
+  const data={
+    id:`BK-${Date.now()}`,firstName:first,lastName:last,fullName:`${first} ${last}`,
+    phone,email:document.getElementById('bEmail').value.trim()||'—',
+    date,dateFormatted:fmt,time,service:svc,
+    notes:document.getElementById('bNotes').value.trim()||'—',
+    deposit:'$10',bookedAt:new Date().toISOString()
   };
 
-  // ── Save to Firebase (blocks slot for all visitors instantly) ──
-  await saveBookingEverywhere(date, time, bookingData);
-
-  // ── Refresh calendar + slots (Firebase listener handles cross-device) ──
+  await saveBookingEverywhere(date,time,data);
   renderCal();
-  if (selDate) buildSlotUI(selDate.y, selDate.m, selDate.d);
+  if(selDate) buildSlotUI(selDate.y,selDate.m,selDate.d);
 
-  document.getElementById('sucBody').textContent =
-    `Hi ${first}! Your $10 deposit was received and your appointment for ${svc} on ${fmt} at ${time} is confirmed at DANNASS.NAILZ. A reminder will be sent to ${phone} 24 hours before. Cancel 48+ hrs in advance for a full refund. See you soon!`;
-
-  document.getElementById('sucSms').innerHTML =
-    `Hi <strong>${first}</strong>! Your appt at <strong>DANNASS.NAILZ</strong> is confirmed.<br>
-    Date: <strong>${fmt}</strong> · Time: <strong>${time}</strong><br>
-    Service: <strong>${svc}</strong> · Deposit: <strong>$10 paid</strong><br><br>
-    Cancel <strong>48+ hrs before</strong> for full refund.<br>
-    No-show / late cancel = deposit forfeited.<br>
-    Call <strong>(347) 725-7878</strong> — See you! 💅`;
-
+  document.getElementById('sucBody').textContent=`Hi ${first}! Your $10 deposit was received and your appointment for ${svc} on ${fmt} at ${time} is confirmed at DANNASS.NAILZ. A reminder will be sent to ${phone} 24 hours before. Cancel 48+ hrs in advance for a full refund. See you soon!`;
+  document.getElementById('sucSms').innerHTML=`Hi <strong>${first}</strong>! Your appt at <strong>DANNASS.NAILZ</strong> is confirmed.<br>Date: <strong>${fmt}</strong> · Time: <strong>${time}</strong><br>Service: <strong>${svc}</strong> · Deposit: <strong>$10 paid</strong><br><br>Cancel <strong>48+ hrs before</strong> for full refund. No-show = deposit forfeited.<br>Call <strong>(347) 725-7878</strong> — See you! 💅`;
   document.getElementById('loadOv').classList.remove('on');
   document.getElementById('sucOv').classList.add('on');
 }
 
-function closeSuc() {
+function closeSuc(){
   document.getElementById('sucOv').classList.remove('on');
-  ['bFirst','bLast','bPhone','bEmail','bNotes'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('bDate').value = '';
-  document.getElementById('bTime').value = '';
-  document.querySelectorAll('.chip.on').forEach(c => c.classList.remove('on'));
-  selectedSvc = [];
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  ['bFirst','bLast','bPhone','bEmail','bNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('bDate').value='';
+  document.getElementById('bTime').value='';
+  document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));
+  selectedSvc=[];
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* ═══════════════════════════════
+/* ═══════════════════
    GALLERY SLIDER
-═══════════════════════════════ */
-const LENGTHS = [
-  { key: 'xs',     label: 'XS',            price: '$30',     slots: 3,
-    images: [
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714532/D10FBDFF-A97D-467F-8A07-19794B6C9593_pidvny.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714591/IMG_7198_wcbsqg.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714531/IMG_2059_f4j1cl.jpg'
-    ]
-  },
-  { key: 'short',  label: 'Short',         price: '$35',     slots: 3,
-    images: [
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714532/IMG_2143_hykrb1.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714531/IMG_0790_mv12ox.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714532/IMG_5198_lgixut.jpg'
-    ]
-  },
-  { key: 'medium', label: 'Medium',        price: '$50',     slots: 3,
-    images: [
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714989/IMG_2921_zacyla.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773715009/IMG_7652_k5bcgr.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714988/IMG_4822_qgupmg.jpg'
-    ]
-  },
-  { key: 'long',   label: 'Long',          price: '$55',     slots: 3,
-    images: [
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714591/9454CC02-56AE-4E31-B1F5-4F2D8B9EFCF1_zmmw20.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714849/IMG_6431_hcotpn.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773715008/IMG_3939_ztxv7h.jpg'
-    ]
-  },
-  { key: 'xl',     label: 'XL',            price: '$60',     slots: 3,
-    images: ['', '', '']
-  },
-  { key: 'xll',    label: 'XLL or Longer', price: '$70–$85', slots: 3,
-    images: [
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714850/IMG_6467_jhiyv3.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714855/IMG_5592_z0ozns.jpg',
-      'https://res.cloudinary.com/dubkhajl6/image/upload/v1773714848/IMG_3123_l2vo9m.jpg'
-    ]
-  },
+═══════════════════ */
+const LENGTHS=[
+  {key:'xs',    label:'XS',           price:'$30',    slots:3, images:['https://res.cloudinary.com/dubkhajl6/image/upload/v1773714532/D10FBDFF-A97D-467F-8A07-19794B6C9593_pidvny.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714591/IMG_7198_wcbsqg.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714531/IMG_2059_f4j1cl.jpg']},
+  {key:'short', label:'Short',        price:'$35',    slots:3, images:['https://res.cloudinary.com/dubkhajl6/image/upload/v1773714532/IMG_2143_hykrb1.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714531/IMG_0790_mv12ox.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714532/IMG_5198_lgixut.jpg']},
+  {key:'medium',label:'Medium',       price:'$50',    slots:3, images:['https://res.cloudinary.com/dubkhajl6/image/upload/v1773714989/IMG_2921_zacyla.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773715009/IMG_7652_k5bcgr.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714988/IMG_4822_qgupmg.jpg']},
+  {key:'long',  label:'Long',         price:'$55',    slots:3, images:['https://res.cloudinary.com/dubkhajl6/image/upload/v1773714591/9454CC02-56AE-4E31-B1F5-4F2D8B9EFCF1_zmmw20.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714849/IMG_6431_hcotpn.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773715008/IMG_3939_ztxv7h.jpg']},
+  {key:'xl',    label:'XL',           price:'$60',    slots:3, images:['','','']},
+  {key:'xll',   label:'XLL or Longer',price:'$70–$85',slots:3, images:['https://res.cloudinary.com/dubkhajl6/image/upload/v1773714850/IMG_6467_jhiyv3.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714855/IMG_5592_z0ozns.jpg','https://res.cloudinary.com/dubkhajl6/image/upload/v1773714848/IMG_3123_l2vo9m.jpg']},
 ];
 
-// Per-panel slider state
-const sliderState = {};
-['all', ...LENGTHS.map(l => l.key)].forEach(k => { sliderState[k] = { pos: 0 }; });
+const sliderState={};
+['all',...LENGTHS.map(l=>l.key)].forEach(k=>{sliderState[k]={pos:0};});
+function visibleCards(){return window.innerWidth<=560?1:window.innerWidth<=920?2:3;}
 
-// Visible cards per viewport
-function visibleCards() {
-  return window.innerWidth <= 560 ? 1 : window.innerWidth <= 920 ? 2 : 3;
+const galImages={};
+try{LENGTHS.forEach(l=>{for(let i=0;i<l.slots;i++){const v=localStorage.getItem(`gi_${l.key}_${i}`);if(v){if(!galImages[l.key])galImages[l.key]={};galImages[l.key][i]=v;}}});}catch(e){}
+
+function buildGalCard(lk,label,price,idx){
+  const len=LENGTHS.find(l=>l.key===lk);
+  const def=len&&len.images&&len.images[idx]?len.images[idx]:'';
+  const src=(galImages[lk]&&galImages[lk][idx])||def;
+  const c=document.createElement('div'); c.className='gal-card';
+  c.innerHTML=`<div class="gal-img-wrap"><img src="${src}" alt="${label}" class="${src?'loaded':''}" onerror="this.style.display='none'"><div class="gal-upload-hint" style="display:${src?'none':'flex'}"><div class="gal-upload-icon">💅</div><div class="gal-hint-txt"><strong>${label}</strong>Tap to swap photo</div></div><input type="file" accept="image/*" class="gal-input" onchange="handleGalUpload(this,'${lk}',${idx})"><button class="gal-remove" onclick="removeGalImg(event,'${lk}',${idx})" title="Remove">✕</button></div><div class="gal-footer"><span class="gal-label">${label}</span><span class="gal-price">${price}</span></div>`;
+  return c;
 }
 
-// Load saved images (localStorage overrides defaults so owner can still swap later)
-const galImages = {};
-try {
-  LENGTHS.forEach(l => {
-    for (let i = 0; i < l.slots; i++) {
-      const v = localStorage.getItem(`gal_${l.key}_${i}`);
-      if (v) { if (!galImages[l.key]) galImages[l.key] = {}; galImages[l.key][i] = v; }
-    }
-  });
-} catch(e) {}
-
-function buildGalCard(lengthKey, label, price, idx) {
-  const len    = LENGTHS.find(l => l.key === lengthKey);
-  const defImg = len && len.images && len.images[idx] ? len.images[idx] : '';
-  const src    = (galImages[lengthKey] && galImages[lengthKey][idx]) || defImg;
-  const card   = document.createElement('div');
-  card.className = 'gal-card';
-  card.innerHTML = `
-    <div class="gal-img-wrap">
-      <img src="${src}" alt="${label}" class="${src?'loaded':''}" onerror="this.style.display='none'">
-      <div class="gal-upload-hint" style="display:${src?'none':'flex'}">
-        <div class="gal-upload-icon">💅</div>
-        <div class="gal-hint-txt"><strong>${label}</strong>Tap to swap photo</div>
-      </div>
-      <input type="file" accept="image/*" class="gal-input" onchange="handleGalUpload(this,'${lengthKey}',${idx})">
-      <button class="gal-remove" onclick="removeGalImg(event,'${lengthKey}',${idx})" title="Remove">✕</button>
-    </div>
-    <div class="gal-footer">
-      <span class="gal-label">${label}</span>
-      <span class="gal-price">${price}</span>
-    </div>`;
-  return card;
+function buildTrack(pk,cards){
+  const t=document.getElementById(`track-${pk}`); if(!t) return;
+  t.innerHTML=''; cards.forEach(c=>t.appendChild(c)); updateSlider(pk,0);
 }
 
-function buildTrack(panelKey, cards) {
-  const track = document.getElementById(`track-${panelKey}`);
-  if (!track) return;
-  track.innerHTML = '';
-  cards.forEach(c => track.appendChild(c));
-  updateSlider(panelKey, 0);
+function updateSlider(key,pos){
+  const track=document.getElementById(`track-${key}`);
+  const dotsEl=document.getElementById(`dots-${key}`);
+  const countEl=document.getElementById(`count-${key}`);
+  const prevEl=document.getElementById(`prev-${key}`);
+  const nextEl=document.getElementById(`next-${key}`);
+  if(!track) return;
+  const cards=track.children.length, vis=visibleCards();
+  const maxPos=Math.max(0,cards-vis);
+  pos=Math.max(0,Math.min(pos,maxPos));
+  sliderState[key].pos=pos;
+  const gap=20, cardW=`calc((100% - ${(vis-1)*gap}px) / ${vis})`;
+  Array.from(track.children).forEach(c=>{c.style.minWidth=cardW;c.style.maxWidth=cardW;});
+  const trackW=track.parentElement.offsetWidth, cw=(trackW-(vis-1)*gap)/vis;
+  track.style.transform=`translateX(${-pos*(cw+gap)}px)`;
+  if(dotsEl){dotsEl.innerHTML='';for(let i=0;i<=maxPos;i++){const d=document.createElement('div');d.className='sdot'+(i===pos?' active':'');d.onclick=()=>updateSlider(key,i);dotsEl.appendChild(d);}}
+  if(countEl) countEl.textContent=`${pos+1} / ${maxPos+1}`;
+  if(prevEl) prevEl.classList.toggle('disabled',pos===0);
+  if(nextEl) nextEl.classList.toggle('disabled',pos>=maxPos);
 }
 
-function updateSlider(key, pos) {
-  const track  = document.getElementById(`track-${key}`);
-  const dotsEl = document.getElementById(`dots-${key}`);
-  const countEl= document.getElementById(`count-${key}`);
-  const prevEl = document.getElementById(`prev-${key}`);
-  const nextEl = document.getElementById(`next-${key}`);
-  if (!track) return;
+function slide(key,dir){updateSlider(key,sliderState[key].pos+dir);}
 
-  const cards = track.children.length;
-  const vis   = visibleCards();
-  const maxPos = Math.max(0, cards - vis);
-  pos = Math.max(0, Math.min(pos, maxPos));
-  sliderState[key].pos = pos;
-
-  // Card width % based on visible count
-  const gap = 20;
-  const cardW = `calc((100% - ${(vis-1)*gap}px) / ${vis})`;
-  Array.from(track.children).forEach(c => { c.style.minWidth = cardW; c.style.maxWidth = cardW; });
-
-  // Translate
-  const pct = pos * (100 / vis) + (pos * gap / (track.offsetWidth / vis || 1)) * 0;
-  // Use pixel offset
-  const trackW = track.parentElement.offsetWidth;
-  const cw     = (trackW - (vis - 1) * gap) / vis;
-  track.style.transform = `translateX(${-pos * (cw + gap)}px)`;
-
-  // Dots
-  const totalPages = maxPos + 1;
-  if (dotsEl) {
-    dotsEl.innerHTML = '';
-    for (let i = 0; i <= maxPos; i++) {
-      const d = document.createElement('div');
-      d.className = 'sdot' + (i === pos ? ' active' : '');
-      d.onclick = () => updateSlider(key, i);
-      dotsEl.appendChild(d);
-    }
-  }
-  if (countEl) countEl.textContent = `${pos + 1} / ${totalPages}`;
-  if (prevEl)  prevEl.classList.toggle('disabled', pos === 0);
-  if (nextEl)  nextEl.classList.toggle('disabled', pos >= maxPos);
-}
-
-function slide(key, dir) {
-  updateSlider(key, sliderState[key].pos + dir);
-}
-
-function handleGalUpload(input, key, idx) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try { localStorage.setItem(`gal_${key}_${idx}`, e.target.result); } catch(er) {}
-    if (!galImages[key]) galImages[key] = {};
-    galImages[key][idx] = e.target.result;
+function handleGalUpload(input,key,idx){
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{localStorage.setItem(`gi_${key}_${idx}`,e.target.result);}catch(er){}
+    if(!galImages[key]) galImages[key]={};
+    galImages[key][idx]=e.target.result;
     buildAllPanels();
   };
   reader.readAsDataURL(file);
 }
 
-function removeGalImg(e, key, idx) {
+function removeGalImg(e,key,idx){
   e.stopPropagation();
-  try { localStorage.removeItem(`gal_${key}_${idx}`); } catch(er) {}
-  if (galImages[key]) delete galImages[key][idx];
+  try{localStorage.removeItem(`gi_${key}_${idx}`);}catch(er){}
+  if(galImages[key]) delete galImages[key][idx];
   buildAllPanels();
 }
 
-function buildAllPanels() {
-  // Individual panels
-  LENGTHS.forEach(l => {
-    const cards = [];
-    for (let i = 0; i < l.slots; i++) cards.push(buildGalCard(l.key, l.label, l.price, i));
-    buildTrack(l.key, cards);
-  });
-  // All panel — all cards combined
-  const allCards = [];
-  LENGTHS.forEach(l => {
-    for (let i = 0; i < l.slots; i++) allCards.push(buildGalCard(l.key, l.label, l.price, i));
-  });
-  buildTrack('all', allCards);
+function buildAllPanels(){
+  LENGTHS.forEach(l=>{const cards=[];for(let i=0;i<l.slots;i++) cards.push(buildGalCard(l.key,l.label,l.price,i));buildTrack(l.key,cards);});
+  const all=[];LENGTHS.forEach(l=>{for(let i=0;i<l.slots;i++) all.push(buildGalCard(l.key,l.label,l.price,i));});
+  buildTrack('all',all);
 }
 
-function switchTab(key, el) {
-  document.querySelectorAll('.gtab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  document.querySelectorAll('.gallery-panel').forEach(p => p.classList.remove('visible'));
+function switchTab(key,el){
+  document.querySelectorAll('.gtab').forEach(t=>t.classList.remove('active')); el.classList.add('active');
+  document.querySelectorAll('.gallery-panel').forEach(p=>p.classList.remove('visible'));
   document.getElementById(`panel-${key}`).classList.add('visible');
-  // Re-render slider positions after display change
-  setTimeout(() => updateSlider(key, sliderState[key].pos), 20);
+  setTimeout(()=>updateSlider(key,sliderState[key].pos),20);
 }
 
-// Rebuild on resize
-window.addEventListener('resize', () => {
-  ['all', ...LENGTHS.map(l => l.key)].forEach(k => updateSlider(k, sliderState[k].pos));
-});
-
+window.addEventListener('resize',()=>['all',...LENGTHS.map(l=>l.key)].forEach(k=>updateSlider(k,sliderState[k].pos)));
 buildAllPanels();
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.08 });
 
-document.querySelectorAll('.price-card, .info-row, .hour-row').forEach(el => {
-  el.style.cssText += 'opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;';
-  io.observe(el);
-});
+/* ─── SCROLL REVEAL ─── */
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';io.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.price-card,.info-row,.hour-row').forEach(el=>{el.style.cssText+='opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;';io.observe(el);});
 </script>
 </body>
 </html>
