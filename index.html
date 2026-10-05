@@ -433,7 +433,7 @@ window.fbIsBooked = (ds, time) => {
 <section class="hero">
   <div class="hero-kicker">Luxury Nail Artistry</div>
   <h1 class="hero-h1"><span class="stroke">Nail</span><br>Your <span class="pink">Look.</span></h1>
-  <p class="hero-sub">Precision. Artistry. Care. Every appointment at DANNASS.NAILZ is crafted entirely around you — with premium products and an unforgettable finish.</p>
+  <p class="hero-sub">Certified Nail Technician. Precision. Artistry. Care. Every appointment at DANNASS.NAILZ is crafted entirely around you — with premium products and an unforgettable finish.</p>
   <div class="hero-btns">
     <a href="#book" class="btn-fill">Book Appointment</a>
     <a href="#availability" class="btn-ghost">Check Availability</a>
@@ -442,7 +442,7 @@ window.fbIsBooked = (ds, time) => {
     <div class="hstat"><span class="hstat-num">300<em>+</em></span><div class="hstat-lbl">Clients Served</div></div>
     <div class="hstat"><span class="hstat-num">5<em>★</em></span><div class="hstat-lbl">Rating</div></div>
     <div class="hstat"><span class="hstat-num">4<em>yr</em></span><div class="hstat-lbl">Experience</div></div>
-    <div class="hstat"><span class="hstat-num">6<em>+</em></span><div class="hstat-lbl">Services</div></div>
+    <div class="hstat"><span class="hstat-num">✦</span><div class="hstat-lbl">Certified Nail Tech</div></div>
   </div>
 </section>
 
@@ -480,6 +480,10 @@ window.fbIsBooked = (ds, time) => {
       <h2 class="section-title">Book Your<br><em>Appointment</em></h2>
       <p class="book-desc">Fill in the form and we'll confirm your booking instantly. You'll receive a reminder 24 hours before your visit. Danna gets notified the moment you book.</p>
       <div class="info-list">
+        <div class="info-row">
+          <div class="ir-icon">🎓</div>
+          <div class="ir-text"><strong>Certified Nail Technician</strong><span>Licensed & professionally trained in acrylic nail artistry</span></div>
+        </div>
         <div class="info-row">
           <div class="ir-icon">📞</div>
           <div class="ir-text"><strong>Phone</strong><span>(347) 725-7878</span></div>
@@ -590,7 +594,7 @@ window.fbIsBooked = (ds, time) => {
       <div class="hours-card">
         <div class="eyebrow" style="margin-bottom:4px">Studio Hours</div>
         <div class="hours-grid">
-          <div class="hour-row"><span class="hd">Monday</span><span class="hclosed">Closed</span></div>
+          <div class="hour-row"><span class="hd">Monday</span><span class="ht">4PM – 8PM</span></div>
           <div class="hour-row"><span class="hd">Tuesday</span><span class="ht">4PM – 8PM</span></div>
           <div class="hour-row"><span class="hd">Wednesday</span><span class="ht">4PM – 8PM</span></div>
           <div class="hour-row"><span class="hd">Thursday</span><span class="ht">4PM – 8PM</span></div>
@@ -755,7 +759,7 @@ window.fbIsBooked = (ds, time) => {
         <div class="fc-row"><div class="fc-icon">📞</div><span class="fc-txt">(347) 725-7878</span></div>
         <div class="fc-row"><div class="fc-icon">📸</div><span class="fc-txt"><a href="https://www.instagram.com/dannass.nailz/" target="_blank" style="color:rgba(255,250,252,0.38);text-decoration:none;">@dannass.nailz</a></span></div>
         <div class="fc-row"><div class="fc-icon">🎵</div><span class="fc-txt"><a href="https://www.tiktok.com/@dannass.nailz" target="_blank" style="color:rgba(255,250,252,0.38);text-decoration:none;">@dannass.nailz</a></span></div>
-        <div class="fc-row"><div class="fc-icon">🕐</div><span class="fc-txt">Daily: 4:00 PM – 8:00 PM<br>Mon: Closed</span></div>
+        <div class="fc-row"><div class="fc-icon">🕐</div><span class="fc-txt">Daily: 4:00 PM – 8:00 PM</span></div>
       </div>
     </div>
   </div>
@@ -820,7 +824,6 @@ const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturda
 function dayStatus(y,m,d){
   const dt=new Date(y,m,d), now=new Date(); now.setHours(0,0,0,0);
   if(dt<now) return 'past';
-  if(dt.getDay()===1) return 'closed';
   const av=getAvailableSlots(_ds(y,m,d));
   if(av.length===0) return 'busy';
   if(av.length<ALL_SLOTS.length) return 'busy';
