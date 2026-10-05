@@ -449,23 +449,21 @@ window.fbIsBooked = (ds, time) => {
 <!-- TICKER -->
 <div class="ticker">
   <div class="ticker-t">
-    <span class="tick-i">XS Nails $30 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">Short $35 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">Medium $50 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">Long $55 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">XL $60 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">XLL+ $70–$85 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">Short $50 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">Medium $60 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">Long $70 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">XL $80 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">XXL+ $95 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Soak Offs $25 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Refills $30 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Charms +$5 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Rhinestones +$10 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Nail Art +$10 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">XS Nails $30 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">Short $35 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">Medium $50 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">Long $55 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">XL $60 <span class="gold-dot">◆</span></span>
-    <span class="tick-i">XLL+ $70–$85 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">Short $50 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">Medium $60 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">Long $70 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">XL $80 <span class="gold-dot">◆</span></span>
+    <span class="tick-i">XXL+ $95 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Soak Offs $25 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Refills $30 <span class="gold-dot">◆</span></span>
     <span class="tick-i">Charms +$5 <span class="gold-dot">◆</span></span>
@@ -523,12 +521,11 @@ window.fbIsBooked = (ds, time) => {
         <div class="fg">
           <label>Nail Length</label>
           <div class="chip-grid">
-            <div class="chip" data-v="XS Nails — $30" onclick="toggleChip(this)">XS — $30</div>
-            <div class="chip" data-v="Short — $35" onclick="toggleChip(this)">Short — $35</div>
-            <div class="chip" data-v="Medium — $50" onclick="toggleChip(this)">Medium — $50</div>
-            <div class="chip" data-v="Long — $55" onclick="toggleChip(this)">Long — $55</div>
-            <div class="chip" data-v="XL — $60" onclick="toggleChip(this)">XL — $60</div>
-            <div class="chip" data-v="XLL or Longer — $70–$85" onclick="toggleChip(this)">XLL+ — $70–$85</div>
+            <div class="chip" data-v="Short (0-1 magnets) — $50" onclick="toggleChip(this)">Short — $50</div>
+            <div class="chip" data-v="Medium (2-3 magnets) — $60" onclick="toggleChip(this)">Medium — $60</div>
+            <div class="chip" data-v="Long (4-5 magnets) — $70" onclick="toggleChip(this)">Long — $70</div>
+            <div class="chip" data-v="XL (5-7 magnets) — $80" onclick="toggleChip(this)">XL — $80</div>
+            <div class="chip" data-v="XXL or Longer (8-10 magnets) — $95" onclick="toggleChip(this)">XXL+ — $95</div>
           </div>
         </div>
         <div class="fg"><label>Notes</label><textarea id="bNotes" placeholder="Nail inspo, special requests, anything for Danna…"></textarea></div>
@@ -633,41 +630,35 @@ window.fbIsBooked = (ds, time) => {
     <p class="prices-note">All prices are final — no hidden fees. Premium cruelty-free products used for every service.</p>
   </div>
   <div class="prices-table">
-    <div class="price-card featured">
-      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-std">XS</span></div>
-      <div class="pc-name">XS Nails</div>
-      <p class="pc-desc">Super short and clean — perfectly shaped acrylic overlay for a natural, polished finish.</p>
-      <div class="pc-footer"><div class="pc-price"><sup>$</sup>30</div><span class="pc-dur">Full Set</span></div>
-    </div>
     <div class="price-card">
       <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-std">Short</span></div>
       <div class="pc-name">Short</div>
-      <p class="pc-desc">A classic short length — neat, strong, and effortlessly stylish for everyday wear.</p>
-      <div class="pc-footer"><div class="pc-price"><sup>$</sup>35</div><span class="pc-dur">Full Set</span></div>
+      <p class="pc-desc">0–1 magnets. Classic short length — neat, strong, and effortlessly stylish for everyday wear.</p>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>50</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card featured">
       <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-pop">Most Popular</span></div>
       <div class="pc-name">Medium / Medium Long</div>
-      <p class="pc-desc">The sweet spot — versatile, flattering, and perfect for showing off nail art and color.</p>
-      <div class="pc-footer"><div class="pc-price"><sup>$</sup>50</div><span class="pc-dur">Full Set</span></div>
+      <p class="pc-desc">2–3 magnets. The sweet spot — versatile, flattering, and perfect for showing off nail art and color.</p>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>60</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card">
       <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-std">Long</span></div>
       <div class="pc-name">Long</div>
-      <p class="pc-desc">Bold and beautiful — long acrylics sculpted for maximum impact and statement looks.</p>
-      <div class="pc-footer"><div class="pc-price"><sup>$</sup>55</div><span class="pc-dur">Full Set</span></div>
-    </div>
-    <div class="price-card">
-      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-new">XL</span></div>
-      <div class="pc-name">XL</div>
-      <p class="pc-desc">Extra long glamour — dramatic length that commands attention in any room you walk into.</p>
-      <div class="pc-footer"><div class="pc-price"><sup>$</sup>60</div><span class="pc-dur">Full Set</span></div>
+      <p class="pc-desc">4–5 magnets. Bold and beautiful — long acrylics sculpted for maximum impact and statement looks.</p>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>70</div><span class="pc-dur">Full Set</span></div>
     </div>
     <div class="price-card featured">
-      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-new">XLL+</span></div>
-      <div class="pc-name">XLL or Longer</div>
-      <p class="pc-desc">For the boldest looks — ultra-long sculpted acrylics starting at $70, up to $85 for the longest styles.</p>
-      <div class="pc-footer"><div class="pc-price"><sup>$</sup>70<span style="font-size:1rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:300"> – $85</span></div><span class="pc-dur">Full Set</span></div>
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-new">XL</span></div>
+      <div class="pc-name">XL</div>
+      <p class="pc-desc">5–7 magnets. Extra long glamour — dramatic length that commands attention in any room you walk into.</p>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>80</div><span class="pc-dur">Full Set</span></div>
+    </div>
+    <div class="price-card featured">
+      <div class="pc-top"><div class="pc-icon">💅</div><span class="pc-badge badge-new">XXL+</span></div>
+      <div class="pc-name">XXL or Longer</div>
+      <p class="pc-desc">8–10 magnets. For the boldest looks — ultra-long sculpted acrylics for the most dramatic styles.</p>
+      <div class="pc-footer"><div class="pc-price"><sup>$</sup>95</div><span class="pc-dur">Full Set</span></div>
     </div>
   </div>
   <!-- EXTRAS -->
@@ -749,12 +740,11 @@ window.fbIsBooked = (ds, time) => {
     <div>
       <div class="foot-col-h">Services</div>
       <div class="foot-links">
-        <a href="#">XS Nails — $30</a>
-        <a href="#">Short — $35</a>
-        <a href="#">Medium — $50</a>
-        <a href="#">Long — $55</a>
-        <a href="#">XL — $60</a>
-        <a href="#">XLL or Longer — $70–$85</a>
+        <a href="#">Short (0–1 magnets) — $50</a>
+        <a href="#">Medium (2–3 magnets) — $60</a>
+        <a href="#">Long (4–5 magnets) — $70</a>
+        <a href="#">XL (5–7 magnets) — $80</a>
+        <a href="#">XXL or Longer (8–10 magnets) — $95</a>
         <a href="#">Soak Offs — $25</a>
         <a href="#">Refills — $30</a>
       </div>
